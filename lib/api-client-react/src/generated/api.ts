@@ -32,6 +32,12 @@ import type {
   MemberResponse,
   MemberRoleUpdate,
   NotFoundResponse,
+  ProjectActivityListResponse,
+  ProjectCollaboratorListResponse,
+  ProjectFileInput,
+  ProjectFileListResponse,
+  ProjectFileResponse,
+  ProjectFileUpdate,
   ProjectInput,
   ProjectListResponse,
   ProjectResponse,
@@ -1401,6 +1407,452 @@ export const useDeleteProject = <TError = ErrorType<UnauthorizedResponse | Forbi
       > => {
       return useMutation(getDeleteProjectMutationOptions(options));
     }
+
+export const getListProjectFilesUrl = (projectId: string,) => {
+
+
+
+
+  return `/api/projects/${projectId}/files`
+}
+
+/**
+ * @summary List files and folders in a project
+ */
+export const listProjectFiles = async (projectId: string, options?: Parameters<typeof customFetch>[1]): Promise<ProjectFileListResponse> => {
+
+  return customFetch<ProjectFileListResponse>(getListProjectFilesUrl(projectId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListProjectFilesQueryKey = (projectId: string,) => {
+    return [
+    `/api/projects/${projectId}/files`
+    ] as const;
+    }
+
+
+export const getListProjectFilesQueryOptions = <TData = Awaited<ReturnType<typeof listProjectFiles>>, TError = ErrorType<UnauthorizedResponse | NotFoundResponse>>(projectId: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listProjectFiles>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListProjectFilesQueryKey(projectId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listProjectFiles>>> = ({ signal }) => listProjectFiles(projectId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: projectId !== null && projectId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listProjectFiles>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListProjectFilesQueryResult = NonNullable<Awaited<ReturnType<typeof listProjectFiles>>>
+export type ListProjectFilesQueryError = ErrorType<UnauthorizedResponse | NotFoundResponse>
+
+
+/**
+ * @summary List files and folders in a project
+ */
+
+export function useListProjectFiles<TData = Awaited<ReturnType<typeof listProjectFiles>>, TError = ErrorType<UnauthorizedResponse | NotFoundResponse>>(
+ projectId: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listProjectFiles>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListProjectFilesQueryOptions(projectId,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getCreateProjectFileUrl = (projectId: string,) => {
+
+
+
+
+  return `/api/projects/${projectId}/files`
+}
+
+/**
+ * @summary Create a project file or folder
+ */
+export const createProjectFile = async (projectId: string,
+    projectFileInput: ProjectFileInput, options?: Parameters<typeof customFetch>[1]): Promise<ProjectFileResponse> => {
+
+  return customFetch<ProjectFileResponse>(getCreateProjectFileUrl(projectId),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(projectFileInput)
+  }
+);}
+
+
+
+
+
+export const getCreateProjectFileMutationOptions = <TError = ErrorType<BadRequestResponse | UnauthorizedResponse | ForbiddenResponse | NotFoundResponse | ConflictResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createProjectFile>>, TError,{projectId: string;data: BodyType<ProjectFileInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createProjectFile>>, TError,{projectId: string;data: BodyType<ProjectFileInput>}, TContext> => {
+
+const mutationKey = ['createProjectFile'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createProjectFile>>, {projectId: string;data: BodyType<ProjectFileInput>}> = (props) => {
+          const {projectId,data} = props ?? {};
+
+          return  createProjectFile(projectId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateProjectFileMutationResult = NonNullable<Awaited<ReturnType<typeof createProjectFile>>>
+    export type CreateProjectFileMutationBody = BodyType<ProjectFileInput>
+    export type CreateProjectFileMutationError = ErrorType<BadRequestResponse | UnauthorizedResponse | ForbiddenResponse | NotFoundResponse | ConflictResponse>
+
+    /**
+ * @summary Create a project file or folder
+ */
+export const useCreateProjectFile = <TError = ErrorType<BadRequestResponse | UnauthorizedResponse | ForbiddenResponse | NotFoundResponse | ConflictResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createProjectFile>>, TError,{projectId: string;data: BodyType<ProjectFileInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof createProjectFile>>,
+        TError,
+        {projectId: string;data: BodyType<ProjectFileInput>},
+        TContext
+      > => {
+      return useMutation(getCreateProjectFileMutationOptions(options));
+    }
+
+export const getUpdateProjectFileUrl = (fileId: string,) => {
+
+
+
+
+  return `/api/files/${fileId}`
+}
+
+/**
+ * @summary Rename, move, or save a project file
+ */
+export const updateProjectFile = async (fileId: string,
+    projectFileUpdate: ProjectFileUpdate, options?: Parameters<typeof customFetch>[1]): Promise<ProjectFileResponse> => {
+
+  return customFetch<ProjectFileResponse>(getUpdateProjectFileUrl(fileId),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(projectFileUpdate)
+  }
+);}
+
+
+
+
+
+export const getUpdateProjectFileMutationOptions = <TError = ErrorType<BadRequestResponse | UnauthorizedResponse | ForbiddenResponse | NotFoundResponse | ConflictResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateProjectFile>>, TError,{fileId: string;data: BodyType<ProjectFileUpdate>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateProjectFile>>, TError,{fileId: string;data: BodyType<ProjectFileUpdate>}, TContext> => {
+
+const mutationKey = ['updateProjectFile'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateProjectFile>>, {fileId: string;data: BodyType<ProjectFileUpdate>}> = (props) => {
+          const {fileId,data} = props ?? {};
+
+          return  updateProjectFile(fileId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateProjectFileMutationResult = NonNullable<Awaited<ReturnType<typeof updateProjectFile>>>
+    export type UpdateProjectFileMutationBody = BodyType<ProjectFileUpdate>
+    export type UpdateProjectFileMutationError = ErrorType<BadRequestResponse | UnauthorizedResponse | ForbiddenResponse | NotFoundResponse | ConflictResponse>
+
+    /**
+ * @summary Rename, move, or save a project file
+ */
+export const useUpdateProjectFile = <TError = ErrorType<BadRequestResponse | UnauthorizedResponse | ForbiddenResponse | NotFoundResponse | ConflictResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateProjectFile>>, TError,{fileId: string;data: BodyType<ProjectFileUpdate>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof updateProjectFile>>,
+        TError,
+        {fileId: string;data: BodyType<ProjectFileUpdate>},
+        TContext
+      > => {
+      return useMutation(getUpdateProjectFileMutationOptions(options));
+    }
+
+export const getDeleteProjectFileUrl = (fileId: string,) => {
+
+
+
+
+  return `/api/files/${fileId}`
+}
+
+/**
+ * @summary Delete a project file or folder
+ */
+export const deleteProjectFile = async (fileId: string, options?: Parameters<typeof customFetch>[1]): Promise<void> => {
+
+  return customFetch<void>(getDeleteProjectFileUrl(fileId),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+
+export const getDeleteProjectFileMutationOptions = <TError = ErrorType<UnauthorizedResponse | ForbiddenResponse | NotFoundResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteProjectFile>>, TError,{fileId: string}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof deleteProjectFile>>, TError,{fileId: string}, TContext> => {
+
+const mutationKey = ['deleteProjectFile'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteProjectFile>>, {fileId: string}> = (props) => {
+          const {fileId} = props ?? {};
+
+          return  deleteProjectFile(fileId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeleteProjectFileMutationResult = NonNullable<Awaited<ReturnType<typeof deleteProjectFile>>>
+
+    export type DeleteProjectFileMutationError = ErrorType<UnauthorizedResponse | ForbiddenResponse | NotFoundResponse>
+
+    /**
+ * @summary Delete a project file or folder
+ */
+export const useDeleteProjectFile = <TError = ErrorType<UnauthorizedResponse | ForbiddenResponse | NotFoundResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteProjectFile>>, TError,{fileId: string}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof deleteProjectFile>>,
+        TError,
+        {fileId: string},
+        TContext
+      > => {
+      return useMutation(getDeleteProjectFileMutationOptions(options));
+    }
+
+export const getListProjectActivityUrl = (projectId: string,) => {
+
+
+
+
+  return `/api/projects/${projectId}/activity`
+}
+
+/**
+ * @summary List recent project activity
+ */
+export const listProjectActivity = async (projectId: string, options?: Parameters<typeof customFetch>[1]): Promise<ProjectActivityListResponse> => {
+
+  return customFetch<ProjectActivityListResponse>(getListProjectActivityUrl(projectId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListProjectActivityQueryKey = (projectId: string,) => {
+    return [
+    `/api/projects/${projectId}/activity`
+    ] as const;
+    }
+
+
+export const getListProjectActivityQueryOptions = <TData = Awaited<ReturnType<typeof listProjectActivity>>, TError = ErrorType<UnauthorizedResponse | NotFoundResponse>>(projectId: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listProjectActivity>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListProjectActivityQueryKey(projectId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listProjectActivity>>> = ({ signal }) => listProjectActivity(projectId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: projectId !== null && projectId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listProjectActivity>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListProjectActivityQueryResult = NonNullable<Awaited<ReturnType<typeof listProjectActivity>>>
+export type ListProjectActivityQueryError = ErrorType<UnauthorizedResponse | NotFoundResponse>
+
+
+/**
+ * @summary List recent project activity
+ */
+
+export function useListProjectActivity<TData = Awaited<ReturnType<typeof listProjectActivity>>, TError = ErrorType<UnauthorizedResponse | NotFoundResponse>>(
+ projectId: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listProjectActivity>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListProjectActivityQueryOptions(projectId,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getListProjectCollaboratorsUrl = (projectId: string,) => {
+
+
+
+
+  return `/api/projects/${projectId}/collaborators`
+}
+
+/**
+ * @summary List project collaborators and effective roles
+ */
+export const listProjectCollaborators = async (projectId: string, options?: Parameters<typeof customFetch>[1]): Promise<ProjectCollaboratorListResponse> => {
+
+  return customFetch<ProjectCollaboratorListResponse>(getListProjectCollaboratorsUrl(projectId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListProjectCollaboratorsQueryKey = (projectId: string,) => {
+    return [
+    `/api/projects/${projectId}/collaborators`
+    ] as const;
+    }
+
+
+export const getListProjectCollaboratorsQueryOptions = <TData = Awaited<ReturnType<typeof listProjectCollaborators>>, TError = ErrorType<UnauthorizedResponse | NotFoundResponse>>(projectId: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listProjectCollaborators>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListProjectCollaboratorsQueryKey(projectId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listProjectCollaborators>>> = ({ signal }) => listProjectCollaborators(projectId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: projectId !== null && projectId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listProjectCollaborators>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListProjectCollaboratorsQueryResult = NonNullable<Awaited<ReturnType<typeof listProjectCollaborators>>>
+export type ListProjectCollaboratorsQueryError = ErrorType<UnauthorizedResponse | NotFoundResponse>
+
+
+/**
+ * @summary List project collaborators and effective roles
+ */
+
+export function useListProjectCollaborators<TData = Awaited<ReturnType<typeof listProjectCollaborators>>, TError = ErrorType<UnauthorizedResponse | NotFoundResponse>>(
+ projectId: string, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listProjectCollaborators>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListProjectCollaboratorsQueryOptions(projectId,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
 
 export const getGetDashboardSummaryUrl = () => {
 

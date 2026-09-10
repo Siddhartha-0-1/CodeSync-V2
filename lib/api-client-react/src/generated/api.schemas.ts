@@ -208,6 +208,116 @@ export interface ProjectListResponse {
   data: Project[];
 }
 
+export type ProjectFileType = typeof ProjectFileType[keyof typeof ProjectFileType];
+
+
+export const ProjectFileType = {
+  file: 'file',
+  folder: 'folder',
+} as const;
+
+export interface ProjectFile {
+  id: string;
+  projectId: string;
+  /** @nullable */
+  parentId: string | null;
+  name: string;
+  path: string;
+  type: ProjectFileType;
+  /** @nullable */
+  content: string | null;
+  createdBy: string;
+  updatedBy: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ProjectFileInput {
+  /**
+     * @minLength 1
+     * @maxLength 160
+     */
+  name: string;
+  type: ProjectFileType;
+  /** @nullable */
+  parentId?: string | null;
+  /** @maxLength 1000000 */
+  content?: string;
+}
+
+export interface ProjectFileUpdate {
+  /**
+     * @minLength 1
+     * @maxLength 160
+     */
+  name?: string;
+  /** @nullable */
+  parentId?: string | null;
+  /** @maxLength 1000000 */
+  content?: string;
+}
+
+export interface ProjectFileResponse {
+  success: boolean;
+  message: string;
+  data: ProjectFile;
+}
+
+export interface ProjectFileListResponse {
+  success: boolean;
+  message: string;
+  data: ProjectFile[];
+}
+
+export type ProjectRole = typeof ProjectRole[keyof typeof ProjectRole];
+
+
+export const ProjectRole = {
+  OWNER: 'OWNER',
+  EDITOR: 'EDITOR',
+  VIEWER: 'VIEWER',
+} as const;
+
+export interface ProjectCollaborator {
+  user: User;
+  role: ProjectRole;
+}
+
+export interface ProjectCollaboratorListResponse {
+  success: boolean;
+  message: string;
+  data: ProjectCollaborator[];
+}
+
+export type ProjectActivityKind = typeof ProjectActivityKind[keyof typeof ProjectActivityKind];
+
+
+export const ProjectActivityKind = {
+  joined: 'joined',
+  file_created: 'file_created',
+  file_updated: 'file_updated',
+  file_renamed: 'file_renamed',
+  file_deleted: 'file_deleted',
+} as const;
+
+export interface ProjectActivity {
+  id: string;
+  projectId: string;
+  userId: string;
+  user: User;
+  kind: ProjectActivityKind;
+  message: string;
+  /** @nullable */
+  fileId: string | null;
+  createdAt: string;
+}
+
+export interface ProjectActivityListResponse {
+  success: boolean;
+  message: string;
+  data: ProjectActivity[];
+}
+
 export interface DashboardSummary {
   workspaceCount: number;
   projectCount: number;

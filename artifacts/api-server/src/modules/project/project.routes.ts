@@ -23,6 +23,8 @@ import { requireAuth, type AuthenticatedRequest, userId } from "../../middleware
 import { sendError, validationErrors } from "../../utils/api";
 import { serializeProject } from "../../utils/serializers";
 import { getWorkspaceAccess } from "../../utils/workspaces";
+import { createStarterFiles } from "../../utils/project-files";
+import { recordProjectActivity } from "../../utils/project-activity";
 
 const router: IRouter = Router();
 
@@ -72,11 +74,18 @@ router.post(
         createdBy: userId(req),
       })
       .returning();
+    await createStarterFiles(project.id, userId(req));
     const row = await projectRow(project.id);
     if (!row) {
       sendError(res, 500, "Project was created but could not be loaded");
       return;
     }
+    await recordProjectActivity({
+      projectId: project.id,
+      userId: userId(req),
+      kind: "file_created",
+      message: `${row.creator.name} created starter files`,
+    });
     res.status(201).json(CreateProjectResponse.parse({
       success: true,
       message: "Project created",

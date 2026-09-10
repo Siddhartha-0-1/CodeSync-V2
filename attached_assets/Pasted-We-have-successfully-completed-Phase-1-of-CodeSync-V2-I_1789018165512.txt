@@ -1,0 +1,543 @@
+We have successfully completed Phase 1 of CodeSync V2.
+
+IMPORTANT:
+Do NOT rebuild the existing application.
+Do NOT replace the existing UI.
+Do NOT remove or break any existing functionality.
+
+The current application already has:
+
+- Dashboard / Overview
+- Workspaces
+- Workspace details
+- Workspace CRUD
+- Members UI
+- Projects
+- Project CRUD
+- Project details
+- Existing API connection
+- Existing dark futuristic UI
+
+Your task is to implement PHASE 2 only.
+
+====================================================
+PHASE 2: REAL-TIME COLLABORATION FOUNDATION
+====================================================
+
+CodeSync V2 is a collaborative coding platform.
+
+We now need to transform the Project Details page from a static project preview into the foundation of a real collaborative coding workspace.
+
+IMPORTANT:
+Before making changes, inspect the entire existing codebase.
+
+Understand:
+
+- Frontend structure
+- Backend structure
+- Database structure
+- Existing API routes
+- Authentication/user handling
+- Current Project Details page
+- Current dependencies
+
+Reuse the existing architecture whenever possible.
+
+DO NOT unnecessarily change the technology stack.
+
+====================================================
+GOAL
+====================================================
+
+Build the collaboration foundation with:
+
+1. Real project files
+2. File explorer
+3. Code editor
+4. File persistence
+5. Real-time Socket.IO connection
+6. Collaborator presence
+7. Project activity system
+
+Do not try to build every advanced feature at once.
+
+Focus on making the foundation functional and stable.
+
+====================================================
+1. PROJECT FILE SYSTEM
+====================================================
+
+Each project should support files and folders.
+
+Implement persistent project files.
+
+A project should be able to contain structures like:
+
+src/
+    index.ts
+    app.ts
+
+components/
+    Button.tsx
+
+README.md
+
+package.json
+
+The system should support:
+
+- Create file
+- Create folder
+- Rename file
+- Rename folder
+- Delete file
+- Delete folder
+- Select file
+- Load file content
+- Save file content
+
+File data must belong to a specific project.
+
+IMPORTANT:
+
+Do not implement a fake frontend-only file system.
+
+Files should persist through the backend/database.
+
+Use the existing database architecture.
+
+If the database schema needs new tables/models, add them carefully.
+
+Suggested concepts:
+
+ProjectFile
+
+Fields may include:
+
+- id
+- projectId
+- name
+- path
+- type (file/folder)
+- content
+- parentId
+- createdAt
+- updatedAt
+
+Adapt this to the existing database and ORM.
+
+====================================================
+2. FILE EXPLORER UI
+====================================================
+
+Update the Project Details page.
+
+Create a professional IDE-style workspace.
+
+The layout should include:
+
+------------------------------------------------
+
+TOP BAR
+
+Project name
+
+Connection status
+
+Collaborator avatars
+
+Save status
+
+------------------------------------------------
+
+LEFT SIDEBAR
+
+FILE EXPLORER
+
+Example:
+
+EXPLORER
+
+▼ src
+    index.ts
+    app.ts
+
+▼ components
+    Button.tsx
+
+README.md
+package.json
+
+------------------------------------------------
+
+MAIN AREA
+
+CODE EDITOR
+
+------------------------------------------------
+
+RIGHT SIDE
+
+PROJECT INFORMATION
+
+OR
+
+COLLABORATORS
+
+------------------------------------------------
+
+The layout should remain consistent with the existing CodeSync V2 visual design.
+
+Use the existing:
+
+- Dark theme
+- Blue accents
+- Purple accents
+- Glass/dark cards
+- Existing typography
+- Existing spacing
+
+DO NOT create a completely different design.
+
+====================================================
+3. CODE EDITOR
+====================================================
+
+Implement a real code editor.
+
+Prefer Monaco Editor if it can be installed and used reliably.
+
+If Monaco creates major environment problems, use a stable alternative.
+
+The editor must support:
+
+- Syntax highlighting
+- TypeScript
+- JavaScript
+- JSON
+- HTML
+- CSS
+- Markdown
+
+When a user selects a file:
+
+- Load its content
+- Display correct language mode
+- Allow editing
+
+The editor should look similar to a modern IDE.
+
+Show:
+
+- File name
+- Language
+- Line numbers
+- Syntax highlighting
+
+====================================================
+4. SAVE SYSTEM
+====================================================
+
+Implement reliable file saving.
+
+When code changes:
+
+Show:
+
+Saving...
+
+Then:
+
+Saved
+
+Do not send a request on every single keystroke without control.
+
+Use a debounced save.
+
+For example:
+
+User stops typing
+↓
+Wait approximately 500–1000ms
+↓
+Save changes
+
+Also provide:
+
+Cmd + S on Mac
+
+Ctrl + S on Windows/Linux
+
+for manual save.
+
+IMPORTANT:
+
+Do not lose user code.
+
+====================================================
+5. SOCKET.IO FOUNDATION
+====================================================
+
+Implement Socket.IO for real-time communication.
+
+Do not create a fake simulation.
+
+The frontend and backend should establish a real socket connection.
+
+When a user opens a project:
+
+Join a room based on:
+
+projectId
+
+Example concept:
+
+project:PROJECT_ID
+
+When leaving the project:
+
+Leave the project room.
+
+Implement a clean socket architecture.
+
+Separate:
+
+- Socket initialization
+- Socket events
+- Collaboration logic
+
+Do not put all socket logic inside one huge file.
+
+====================================================
+6. COLLABORATOR PRESENCE
+====================================================
+
+Implement basic real-time presence.
+
+When users enter a project:
+
+They should appear as active collaborators.
+
+Example:
+
+🟢 Siddhartha
+🟢 User 2
+🟢 User 3
+
+For now, basic presence is enough.
+
+The system should support:
+
+- User joins project
+- User leaves project
+- Active collaborators list updates
+
+Display collaborator avatars in the project header.
+
+If only one user is present, display the current user.
+
+IMPORTANT:
+
+Use real Socket.IO events.
+
+Do not fake collaborator presence.
+
+====================================================
+7. ACTIVITY SYSTEM
+====================================================
+
+Add project activity tracking.
+
+Examples:
+
+"Siddhartha created index.ts"
+
+"Siddhartha updated README.md"
+
+"Siddhartha joined the project"
+
+Store important activity events if the existing database architecture supports it cleanly.
+
+Create a simple Activity section.
+
+Do not overcomplicate this feature.
+
+====================================================
+8. PROJECT MEMBER PREPARATION
+====================================================
+
+The current application already has a Members section.
+
+Prepare the architecture for collaboration permissions.
+
+Roles:
+
+OWNER
+EDITOR
+VIEWER
+
+For now:
+
+OWNER:
+- Full access
+
+EDITOR:
+- Can edit files
+
+VIEWER:
+- Read only
+
+Do not build a complicated invitation system yet.
+
+Just ensure the backend and frontend architecture can support roles.
+
+====================================================
+9. API REQUIREMENTS
+====================================================
+
+Create clean APIs where needed.
+
+Possible endpoints:
+
+GET
+/projects/:projectId/files
+
+POST
+/projects/:projectId/files
+
+PATCH
+/files/:fileId
+
+DELETE
+/files/:fileId
+
+Adapt the route naming to the existing backend architecture.
+
+IMPORTANT:
+
+Do not duplicate existing APIs.
+
+Inspect the current API structure first.
+
+====================================================
+10. ERROR HANDLING
+====================================================
+
+Handle:
+
+- API failures
+- Failed file saves
+- Socket disconnections
+- Missing projects
+- Missing files
+
+Show useful UI feedback.
+
+Examples:
+
+"Unable to save file"
+
+"Connection lost"
+
+"Reconnecting..."
+
+Avoid silent failures.
+
+====================================================
+11. CONNECTION STATUS
+====================================================
+
+Replace the static "API CONNECTED" badge if appropriate.
+
+Show actual connection state.
+
+Examples:
+
+● Connected
+
+● Connecting
+
+● Disconnected
+
+For Socket.IO connection status.
+
+Use the existing visual style.
+
+====================================================
+12. DEMO PROJECT
+====================================================
+
+Do not depend on fake hardcoded project data.
+
+However, if the database is empty, it is acceptable to create sensible initial starter files when a new project is created.
+
+Example starter structure:
+
+README.md
+
+src/
+    index.ts
+
+The starter files should be real persisted project files.
+
+====================================================
+CODE QUALITY RULES
+====================================================
+
+IMPORTANT:
+
+- Use TypeScript
+- Keep components modular
+- Avoid huge files
+- Avoid duplicate code
+- Keep backend organized
+- Keep socket events organized
+- Use proper error handling
+- Reuse existing UI components
+- Preserve existing functionality
+
+DO NOT:
+
+- Rebuild Phase 1
+- Replace the existing dashboard
+- Remove workspace functionality
+- Remove project functionality
+- Break existing routes
+- Add unnecessary libraries
+- Create fake data when real persistence is possible
+
+====================================================
+FINAL VERIFICATION
+====================================================
+
+Before finishing:
+
+1. Inspect for TypeScript errors
+2. Fix compilation errors
+3. Test frontend
+4. Test backend
+5. Test file creation
+6. Test file saving
+7. Test file deletion
+8. Test Socket.IO connection
+9. Test project room joining
+10. Test presence updates
+
+Then provide a concise report containing:
+
+1. Files changed
+2. New database models/tables
+3. New API routes
+4. Socket events implemented
+5. Features completed
+6. Features intentionally left for Phase 3
+7. Any manual configuration required
+
+IMPORTANT:
+
+Do not start Phase 3 features.
+
+Phase 3 will handle advanced real-time editing synchronization,
+live cursors, chat, terminal, execution environment, and additional collaboration features.
+
+For this phase, build a stable and production-quality collaboration foundation.

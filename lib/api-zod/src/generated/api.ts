@@ -464,6 +464,175 @@ export const DeleteProjectResponse = zod.void()
 
 
 /**
+ * @summary List files and folders in a project
+ */
+export const ListProjectFilesParams = zod.object({
+  "projectId": zod.coerce.string().uuid()
+})
+
+export const ListProjectFilesResponse = zod.object({
+  "success": zod.boolean(),
+  "message": zod.string(),
+  "data": zod.array(zod.object({
+  "id": zod.string().uuid(),
+  "projectId": zod.string().uuid(),
+  "parentId": zod.string().uuid().nullable(),
+  "name": zod.string(),
+  "path": zod.string(),
+  "type": zod.enum(['file', 'folder']),
+  "content": zod.string().nullable(),
+  "createdBy": zod.string().uuid(),
+  "updatedBy": zod.string().uuid(),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date()
+}))
+})
+
+
+/**
+ * @summary Create a project file or folder
+ */
+export const CreateProjectFileParams = zod.object({
+  "projectId": zod.coerce.string().uuid()
+})
+
+export const createProjectFileBodyNameMax = 160;
+
+export const createProjectFileBodyContentMax = 1000000;
+
+
+
+export const CreateProjectFileBody = zod.object({
+  "name": zod.string().min(1).max(createProjectFileBodyNameMax),
+  "type": zod.enum(['file', 'folder']),
+  "parentId": zod.string().uuid().nullish(),
+  "content": zod.string().max(createProjectFileBodyContentMax).optional()
+})
+
+export const CreateProjectFileResponse = zod.object({
+  "success": zod.boolean(),
+  "message": zod.string(),
+  "data": zod.object({
+  "id": zod.string().uuid(),
+  "projectId": zod.string().uuid(),
+  "parentId": zod.string().uuid().nullable(),
+  "name": zod.string(),
+  "path": zod.string(),
+  "type": zod.enum(['file', 'folder']),
+  "content": zod.string().nullable(),
+  "createdBy": zod.string().uuid(),
+  "updatedBy": zod.string().uuid(),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date()
+})
+})
+
+
+/**
+ * @summary Rename, move, or save a project file
+ */
+export const UpdateProjectFileParams = zod.object({
+  "fileId": zod.coerce.string().uuid()
+})
+
+export const updateProjectFileBodyNameMax = 160;
+
+export const updateProjectFileBodyContentMax = 1000000;
+
+
+
+export const UpdateProjectFileBody = zod.object({
+  "name": zod.string().min(1).max(updateProjectFileBodyNameMax).optional(),
+  "parentId": zod.string().uuid().nullish(),
+  "content": zod.string().max(updateProjectFileBodyContentMax).optional()
+})
+
+export const UpdateProjectFileResponse = zod.object({
+  "success": zod.boolean(),
+  "message": zod.string(),
+  "data": zod.object({
+  "id": zod.string().uuid(),
+  "projectId": zod.string().uuid(),
+  "parentId": zod.string().uuid().nullable(),
+  "name": zod.string(),
+  "path": zod.string(),
+  "type": zod.enum(['file', 'folder']),
+  "content": zod.string().nullable(),
+  "createdBy": zod.string().uuid(),
+  "updatedBy": zod.string().uuid(),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date()
+})
+})
+
+
+/**
+ * @summary Delete a project file or folder
+ */
+export const DeleteProjectFileParams = zod.object({
+  "fileId": zod.coerce.string().uuid()
+})
+
+export const DeleteProjectFileResponse = zod.void()
+
+
+/**
+ * @summary List recent project activity
+ */
+export const ListProjectActivityParams = zod.object({
+  "projectId": zod.coerce.string().uuid()
+})
+
+export const ListProjectActivityResponse = zod.object({
+  "success": zod.boolean(),
+  "message": zod.string(),
+  "data": zod.array(zod.object({
+  "id": zod.string().uuid(),
+  "projectId": zod.string().uuid(),
+  "userId": zod.string().uuid(),
+  "user": zod.object({
+  "id": zod.string().uuid(),
+  "name": zod.string(),
+  "username": zod.string(),
+  "email": zod.string().email(),
+  "avatarUrl": zod.string().url().nullish(),
+  "emailVerified": zod.boolean(),
+  "createdAt": zod.coerce.date()
+}),
+  "kind": zod.enum(['joined', 'file_created', 'file_updated', 'file_renamed', 'file_deleted']),
+  "message": zod.string(),
+  "fileId": zod.string().uuid().nullable(),
+  "createdAt": zod.coerce.date()
+}))
+})
+
+
+/**
+ * @summary List project collaborators and effective roles
+ */
+export const ListProjectCollaboratorsParams = zod.object({
+  "projectId": zod.coerce.string().uuid()
+})
+
+export const ListProjectCollaboratorsResponse = zod.object({
+  "success": zod.boolean(),
+  "message": zod.string(),
+  "data": zod.array(zod.object({
+  "user": zod.object({
+  "id": zod.string().uuid(),
+  "name": zod.string(),
+  "username": zod.string(),
+  "email": zod.string().email(),
+  "avatarUrl": zod.string().url().nullish(),
+  "emailVerified": zod.boolean(),
+  "createdAt": zod.coerce.date()
+}),
+  "role": zod.enum(['OWNER', 'EDITOR', 'VIEWER'])
+}))
+})
+
+
+/**
  * @summary Get dashboard counts and recent items
  */
 export const GetDashboardSummaryResponse = zod.object({
