@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "CodeSync V2"
+description = "A production-ready collaborative coding platform foundation with secure authentication, workspaces, member permissions, project management, and a polished developer dashboard."
+version = "1.0.0"
+id = "artifacts/codesync-v2"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24256
+
+[services.development]
+run = "pnpm --filter @workspace/codesync-v2 run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/codesync-v2", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/codesync-v2/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24256"
+BASE_PATH = "/"

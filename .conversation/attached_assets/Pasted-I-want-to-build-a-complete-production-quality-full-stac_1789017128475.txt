@@ -1,0 +1,713 @@
+I want to build a complete production-quality full-stack application called CodeSync V2.
+
+IMPORTANT:
+Do NOT build a demo, mockup-only application, or simplified prototype.
+
+We will build this project in multiple phases. In this first phase, create ONLY the complete project foundation, architecture, authentication, database schema, workspace system, and project management foundation.
+
+Do not attempt to build real-time collaboration yet.
+
+==================================================
+PROJECT OVERVIEW
+==================================================
+
+CodeSync V2 is a modern collaborative coding platform.
+
+Users should eventually be able to:
+
+- Create accounts
+- Login securely
+- Manage profiles
+- Create workspaces
+- Invite and manage workspace members
+- Create coding projects
+- Open projects in a collaborative coding environment
+- Edit code in real time
+- See online collaborators
+- See live cursors
+- Chat with project members
+- Manage files and folders
+
+However, for this phase, focus only on the foundation.
+
+==================================================
+TECH STACK
+==================================================
+
+Use the following stack where compatible with Replit:
+
+Frontend:
+- React
+- TypeScript
+- Vite
+- React Router
+- Axios
+- Lucide React
+
+Backend:
+- Node.js
+- Express
+- TypeScript
+
+Database:
+- PostgreSQL
+- Drizzle ORM
+
+Authentication:
+- JWT
+- bcrypt
+
+Validation:
+- Zod
+
+Architecture:
+- Clean modular architecture
+- Separate frontend and backend
+- TypeScript everywhere
+
+==================================================
+PROJECT STRUCTURE
+==================================================
+
+Create a clean monorepo-style structure:
+
+apps/
+  web/
+    src/
+      api/
+      components/
+      contexts/
+      hooks/
+      pages/
+      routes/
+      types/
+      utils/
+
+  api/
+    src/
+      config/
+      middleware/
+      modules/
+        auth/
+        workspace/
+        project/
+      utils/
+
+packages/
+  db/
+    src/
+      schema/
+
+If the Replit environment makes this exact monorepo structure difficult, preserve the same logical separation and explain the structure you use.
+
+==================================================
+DATABASE
+==================================================
+
+Create a PostgreSQL database schema.
+
+Create the following tables:
+
+1. users
+
+Fields:
+
+- id
+- name
+- username
+- email
+- passwordHash
+- avatarUrl
+- emailVerified
+- createdAt
+- updatedAt
+
+
+2. workspaces
+
+Fields:
+
+- id
+- name
+- description
+- ownerId
+- createdAt
+- updatedAt
+
+
+3. workspace_members
+
+Fields:
+
+- id
+- workspaceId
+- userId
+- role
+- joinedAt
+
+
+Workspace roles:
+
+OWNER
+ADMIN
+MEMBER
+
+
+4. projects
+
+Fields:
+
+- id
+- name
+- description
+- workspaceId
+- createdBy
+- createdAt
+- updatedAt
+
+
+Add proper:
+
+- primary keys
+- foreign keys
+- indexes
+- unique constraints
+- cascade behavior where appropriate
+
+
+==================================================
+AUTHENTICATION
+==================================================
+
+Implement real authentication.
+
+Create these endpoints:
+
+POST /api/auth/register
+
+POST /api/auth/login
+
+GET /api/auth/me
+
+
+Registration should:
+
+- Validate name
+- Validate username
+- Validate email
+- Validate password
+- Hash password using bcrypt
+- Prevent duplicate emails
+- Prevent duplicate usernames
+- Create user
+- Return JWT
+
+
+Login should:
+
+- Validate email
+- Validate password
+- Verify password
+- Return JWT
+
+
+GET /api/auth/me should:
+
+- Require JWT authentication
+- Return the current authenticated user
+
+
+Create authentication middleware.
+
+The middleware should:
+
+- Read Authorization header
+- Extract Bearer token
+- Verify JWT
+- Attach authenticated user ID to the request
+
+
+Never expose passwordHash.
+
+==================================================
+WORKSPACE SYSTEM
+==================================================
+
+Implement a complete workspace API.
+
+Endpoints:
+
+
+POST /api/workspaces
+
+Create workspace.
+
+The creator must automatically become:
+
+OWNER
+
+
+GET /api/workspaces
+
+Return all workspaces where the current user is a member.
+
+
+GET /api/workspaces/:id
+
+Return workspace information.
+
+Only workspace members can access it.
+
+
+PATCH /api/workspaces/:id
+
+Only the OWNER can update the workspace.
+
+
+DELETE /api/workspaces/:id
+
+Only the OWNER can delete the workspace.
+
+
+==================================================
+WORKSPACE MEMBERS
+==================================================
+
+Implement member management.
+
+POST /api/workspaces/:id/members
+
+Add a user to the workspace using email.
+
+Permissions:
+
+OWNER can add users
+ADMIN can add users
+MEMBER cannot add users
+
+
+GET /api/workspaces/:id/members
+
+Return all workspace members.
+
+Any workspace member can view members.
+
+
+PATCH /api/workspaces/:id/members/:userId
+
+Change member role.
+
+Only OWNER can change roles.
+
+The OWNER role cannot be changed.
+
+
+DELETE /api/workspaces/:id/members/:userId
+
+Remove a member.
+
+Rules:
+
+OWNER:
+Can remove ADMIN and MEMBER
+
+ADMIN:
+Can remove MEMBER only
+
+MEMBER:
+Cannot remove anyone
+
+The OWNER cannot be removed.
+
+
+==================================================
+PROJECT SYSTEM
+==================================================
+
+Implement project management.
+
+Endpoints:
+
+
+POST /api/workspaces/:workspaceId/projects
+
+Create a project.
+
+Only OWNER and ADMIN can create projects.
+
+
+GET /api/workspaces/:workspaceId/projects
+
+Return projects in the workspace.
+
+Only workspace members can access.
+
+
+GET /api/projects/:id
+
+Return project details.
+
+Only workspace members can access.
+
+
+PATCH /api/projects/:id
+
+Only project creator, workspace OWNER, or workspace ADMIN can update.
+
+
+DELETE /api/projects/:id
+
+Only project creator, workspace OWNER, or workspace ADMIN can delete.
+
+
+==================================================
+VALIDATION
+==================================================
+
+Use Zod validation.
+
+Create validation schemas.
+
+Validate:
+
+- registration
+- login
+- workspace creation
+- workspace update
+- add member
+- update member role
+- project creation
+- project update
+
+
+Return clear validation errors.
+
+==================================================
+ERROR HANDLING
+==================================================
+
+Create centralized error handling.
+
+Use consistent API responses.
+
+Success:
+
+{
+  "success": true,
+  "message": "...",
+  "data": {}
+}
+
+
+Errors:
+
+{
+  "success": false,
+  "message": "...",
+  "errors": []
+}
+
+
+Create an async handler to avoid repetitive try/catch blocks.
+
+
+==================================================
+FRONTEND
+==================================================
+
+Create the following pages:
+
+
+AUTH:
+
+/login
+
+/register
+
+
+APP:
+
+/dashboard
+
+/workspaces
+
+/workspaces/:id
+
+/projects
+
+/project/:id
+
+
+==================================================
+AUTH UI
+==================================================
+
+Create modern Login and Register pages.
+
+Features:
+
+- Form validation
+- Loading state
+- Error messages
+- Password visibility toggle
+- Redirect after successful login
+
+Store JWT securely for this development version.
+
+Create an authentication context.
+
+The context should provide:
+
+- user
+- token
+- loading
+- login()
+- logout()
+- register()
+
+
+On application startup:
+
+Call:
+
+GET /api/auth/me
+
+Restore authenticated user.
+
+
+==================================================
+DASHBOARD
+==================================================
+
+Create a modern futuristic developer dashboard.
+
+The dashboard should display:
+
+- Welcome message
+- User information
+- Workspace count
+- Project count
+- Recent workspaces
+- Recent projects
+
+The design should look like a modern developer platform.
+
+Do NOT create a generic Bootstrap dashboard.
+
+Use:
+
+- dark theme
+- subtle gradients
+- glass effects
+- smooth animations
+- modern cards
+- clean typography
+- blue and purple accent colors
+- responsive design
+
+
+==================================================
+WORKSPACE UI
+==================================================
+
+Create workspace management UI.
+
+Features:
+
+- Create workspace
+- List workspaces
+- Open workspace
+- Edit workspace
+- Delete workspace
+- View members
+- Add members using email
+- Change member roles
+- Remove members
+
+Use permission-aware UI.
+
+For example:
+
+Members should not see admin-only controls.
+
+
+==================================================
+PROJECT UI
+==================================================
+
+Create a modern Projects page.
+
+Features:
+
+- List projects
+- Search projects
+- Create project
+- Open project
+- Edit project
+- Delete project
+
+Project cards should show:
+
+- Project name
+- Description
+- Workspace
+- Created date
+- Updated date
+
+
+Create a New Project modal.
+
+
+==================================================
+PROJECT WORKSPACE PLACEHOLDER
+==================================================
+
+Create:
+
+/project/:id
+
+
+For now, do NOT implement Monaco editor or real-time collaboration.
+
+Create a professional placeholder project workspace page.
+
+Include a layout with:
+
+LEFT SIDEBAR:
+- File Explorer placeholder
+- Project information
+
+MAIN AREA:
+- "CodeSync Editor"
+- "Editor will be initialized in Phase 2"
+
+RIGHT SIDEBAR:
+- Collaboration placeholder
+- Members placeholder
+- Chat placeholder
+
+
+This page should look like a real collaborative IDE even though advanced functionality will be added later.
+
+
+==================================================
+API CLIENT
+==================================================
+
+Create an Axios API client.
+
+Automatically attach JWT token.
+
+Handle:
+
+401 Unauthorized
+
+If token is invalid:
+
+- Clear authentication
+- Redirect to login
+
+
+==================================================
+CODE QUALITY
+==================================================
+
+IMPORTANT:
+
+Use:
+
+- TypeScript
+- Proper interfaces
+- Reusable components
+- Clean imports
+- No unnecessary any types
+- No duplicate code
+- Proper loading states
+- Proper error states
+
+
+Do not place all backend logic inside one routes file.
+
+Use modular files where possible.
+
+Example:
+
+modules/auth/
+  auth.routes.ts
+  auth.controller.ts
+  auth.service.ts
+  auth.validation.ts
+
+
+Follow a similar structure for:
+
+workspace
+project
+
+
+==================================================
+IMPORTANT DEVELOPMENT RULES
+==================================================
+
+1. Do NOT create fake APIs.
+
+2. Do NOT return hardcoded data.
+
+3. Connect frontend to the real backend.
+
+4. Connect backend to the real database.
+
+5. Do NOT use mock authentication.
+
+6. Do NOT skip database migrations/schema setup.
+
+7. Do NOT implement advanced real-time collaboration yet.
+
+8. Do NOT add Socket.IO yet.
+
+9. Do NOT add Monaco editor yet.
+
+10. Make sure the application can run successfully.
+
+11. Fix TypeScript errors.
+
+12. Fix build errors.
+
+13. Verify the application after implementation.
+
+14. Do not remove working functionality when fixing errors.
+
+15. Before declaring this phase complete, test:
+
+- Registration
+- Login
+- GET current user
+- Create workspace
+- List workspaces
+- Add workspace member
+- Create project
+- List projects
+
+==================================================
+FINAL TASK
+==================================================
+
+Build this Phase 1 foundation completely.
+
+After implementation:
+
+1. Show the final project structure.
+
+2. Show the database schema.
+
+3. Show all implemented API endpoints.
+
+4. Explain how to run the application.
+
+5. Check for TypeScript errors.
+
+6. Fix all errors you can find.
+
+Do not start Phase 2.
+
+Stop after Phase 1 is fully working.

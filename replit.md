@@ -1,6 +1,6 @@
-# [Project name]
+# CodeSync V2
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+CodeSync V2 is a collaborative coding platform foundation for secure accounts, workspaces, members, and projects.
 
 ## Run & Operate
 
@@ -22,15 +22,22 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/codesync-v2` — React/Vite application with auth, dashboard, workspace, project, and IDE placeholder routes.
+- `artifacts/api-server/src/modules` — modular authentication, workspace, project, and dashboard API routes.
+- `lib/api-spec/openapi.yaml` — source-of-truth API contract; generated clients live in `lib/api-client-react` and `lib/api-zod`.
+- `lib/db/src/schema` — Drizzle PostgreSQL schema for users, workspaces, workspace members, and projects.
+- `artifacts/codesync-v2/src/index.css` — CodeSync dark visual system and theme tokens.
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- Phase 1 intentionally stops at a professional project workspace placeholder; real-time collaboration, Socket.IO, and Monaco are reserved for Phase 2.
+- API contracts use consistent `{ success, message, data }` and `{ success, message, errors }` envelopes so frontend mutations and error states have one shape.
+- Authentication uses JWT bearer tokens with bcrypt password hashes because the requested Phase 1 specification explicitly calls for local JWT auth.
+- Workspace authorization is enforced in the API for every workspace and project operation; the frontend mirrors those permissions for a clearer experience.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+Users can register and log in, create and manage workspaces, invite existing users, manage member roles, create and manage projects, and open a read-only collaborative IDE-style project surface.
 
 ## User preferences
 
@@ -38,7 +45,9 @@ _Populate as you build — explicit user instructions worth remembering across s
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- `SESSION_SECRET` and `DATABASE_URL` must be available to the API workflow.
+- Run `pnpm --filter @workspace/api-spec run codegen` after changing `lib/api-spec/openapi.yaml`.
+- Run `pnpm --filter @workspace/db run push` after changing the Drizzle schema in development.
 
 ## Pointers
 

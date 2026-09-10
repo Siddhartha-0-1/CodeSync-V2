@@ -1,0 +1,1 @@
+- [API contract codegen](api-contract-codegen.md) — keep OpenAPI component names and generated exports collision-free.
