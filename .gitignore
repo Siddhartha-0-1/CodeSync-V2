@@ -53,3 +53,7 @@ Thumbs.db
 .env.*
 !.env.example
 codesync_v2_backup.sql
+
+# Local source backups
+*.backup.tsx
+*.backup.ts

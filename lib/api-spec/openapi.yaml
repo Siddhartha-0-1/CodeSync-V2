@@ -4,9 +4,11 @@ info:
   title: Api
   version: 0.1.0
   description: CodeSync V2 foundation API
+
 servers:
   - url: /api
     description: Base API path
+
 tags:
   - name: health
     description: Health operations
@@ -22,6 +24,9 @@ tags:
     description: Project collaborators, activity, and presence preparation
   - name: dashboard
     description: Dashboard summaries
+  - name: version-control
+    description: Project branches, commits, and file snapshots
+
 paths:
   /healthz:
     get:
@@ -36,6 +41,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
   /auth/register:
     post:
       operationId: register
@@ -58,6 +64,7 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "409":
           $ref: "#/components/responses/Conflict"
+
   /auth/login:
     post:
       operationId: login
@@ -80,6 +87,7 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+
   /auth/me:
     get:
       operationId: getCurrentUser
@@ -96,6 +104,7 @@ paths:
                 $ref: "#/components/schemas/UserResponse"
         "401":
           $ref: "#/components/responses/Unauthorized"
+
   /workspaces:
     get:
       operationId: listWorkspaces
@@ -112,6 +121,7 @@ paths:
                 $ref: "#/components/schemas/WorkspaceListResponse"
         "401":
           $ref: "#/components/responses/Unauthorized"
+
     post:
       operationId: createWorkspace
       tags: [workspaces]
@@ -135,9 +145,11 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+
   /workspaces/{workspaceId}:
     parameters:
       - $ref: "#/components/parameters/WorkspaceId"
+
     get:
       operationId: getWorkspace
       tags: [workspaces]
@@ -155,6 +167,7 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "404":
           $ref: "#/components/responses/NotFound"
+
     patch:
       operationId: updateWorkspace
       tags: [workspaces]
@@ -182,6 +195,7 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+
     delete:
       operationId: deleteWorkspace
       tags: [workspaces]
@@ -197,9 +211,11 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+
   /workspaces/{workspaceId}/members:
     parameters:
       - $ref: "#/components/parameters/WorkspaceId"
+
     get:
       operationId: listWorkspaceMembers
       tags: [workspaces]
@@ -217,6 +233,7 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "404":
           $ref: "#/components/responses/NotFound"
+
     post:
       operationId: addWorkspaceMember
       tags: [workspaces]
@@ -246,10 +263,12 @@ paths:
           $ref: "#/components/responses/NotFound"
         "409":
           $ref: "#/components/responses/Conflict"
+
   /workspaces/{workspaceId}/members/{userId}:
     parameters:
       - $ref: "#/components/parameters/WorkspaceId"
       - $ref: "#/components/parameters/UserId"
+
     patch:
       operationId: updateWorkspaceMember
       tags: [workspaces]
@@ -277,6 +296,7 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+
     delete:
       operationId: removeWorkspaceMember
       tags: [workspaces]
@@ -292,9 +312,11 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+
   /workspaces/{workspaceId}/projects:
     parameters:
       - $ref: "#/components/parameters/WorkspaceId"
+
     get:
       operationId: listProjects
       tags: [projects]
@@ -312,6 +334,7 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "404":
           $ref: "#/components/responses/NotFound"
+
     post:
       operationId: createProject
       tags: [projects]
@@ -339,9 +362,11 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+
   /projects/{projectId}:
     parameters:
       - $ref: "#/components/parameters/ProjectId"
+
     get:
       operationId: getProject
       tags: [projects]
@@ -359,6 +384,7 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "404":
           $ref: "#/components/responses/NotFound"
+
     patch:
       operationId: updateProject
       tags: [projects]
@@ -386,6 +412,7 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+
     delete:
       operationId: deleteProject
       tags: [projects]
@@ -401,9 +428,11 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+
   /projects/{projectId}/files:
     parameters:
       - $ref: "#/components/parameters/ProjectId"
+
     get:
       operationId: listProjectFiles
       tags: [files]
@@ -421,6 +450,7 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "404":
           $ref: "#/components/responses/NotFound"
+
     post:
       operationId: createProjectFile
       tags: [files]
@@ -450,9 +480,11 @@ paths:
           $ref: "#/components/responses/NotFound"
         "409":
           $ref: "#/components/responses/Conflict"
+
   /files/{fileId}:
     parameters:
       - $ref: "#/components/parameters/FileId"
+
     patch:
       operationId: updateProjectFile
       tags: [files]
@@ -482,6 +514,7 @@ paths:
           $ref: "#/components/responses/NotFound"
         "409":
           $ref: "#/components/responses/Conflict"
+
     delete:
       operationId: deleteProjectFile
       tags: [files]
@@ -497,9 +530,243 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+
+  /projects/{projectId}/branches:
+    parameters:
+      - $ref: "#/components/parameters/ProjectId"
+
+    get:
+      operationId: listProjectBranches
+      tags: [version-control]
+      summary: List project branches
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Project branches
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProjectBranchListResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+    post:
+      operationId: createProjectBranch
+      tags: [version-control]
+      summary: Create a project branch
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProjectBranchInput"
+      responses:
+        "201":
+          description: Project branch created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProjectBranchResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+
+  /projects/{projectId}/branches/{branchId}:
+    parameters:
+      - $ref: "#/components/parameters/ProjectId"
+      - $ref: "#/components/parameters/BranchId"
+
+    patch:
+      operationId: updateProjectBranch
+      tags: [version-control]
+      summary: Update a project branch
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProjectBranchUpdate"
+      responses:
+        "200":
+          description: Project branch updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProjectBranchResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+
+    delete:
+      operationId: deleteProjectBranch
+      tags: [version-control]
+      summary: Delete a project branch
+      security:
+        - bearerAuth: []
+      responses:
+        "204":
+          description: Project branch deleted
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+
+  /projects/{projectId}/branches/{branchId}/checkout:
+    parameters:
+      - $ref: "#/components/parameters/ProjectId"
+      - $ref: "#/components/parameters/BranchId"
+
+    post:
+      operationId: checkoutProjectBranch
+      tags: [version-control]
+      summary: Checkout a project branch
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Project branch checked out
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProjectBranchCheckoutResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+
+  /projects/{projectId}/commits:
+    parameters:
+      - $ref: "#/components/parameters/ProjectId"
+
+    get:
+      operationId: listProjectCommits
+      tags: [version-control]
+      summary: List project commits
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Project commits
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProjectCommitListResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+    post:
+      operationId: createProjectCommit
+      tags: [version-control]
+      summary: Create a project commit
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProjectCommitInput"
+      responses:
+        "201":
+          description: Project commit created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProjectCommitResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+
+  /projects/{projectId}/branches/{branchId}/commits:
+    parameters:
+      - $ref: "#/components/parameters/ProjectId"
+      - $ref: "#/components/parameters/BranchId"
+
+    get:
+      operationId: listProjectBranchCommits
+      tags: [version-control]
+      summary: List commits for a project branch
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Project branch commits
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProjectCommitListResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /projects/{projectId}/commits/{commitId}:
+    parameters:
+      - $ref: "#/components/parameters/ProjectId"
+      - $ref: "#/components/parameters/CommitId"
+
+    get:
+      operationId: getProjectCommit
+      tags: [version-control]
+      summary: Get a project commit with file snapshots
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Project commit
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProjectCommitResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
   /projects/{projectId}/activity:
     parameters:
       - $ref: "#/components/parameters/ProjectId"
+
     get:
       operationId: listProjectActivity
       tags: [collaboration]
@@ -517,9 +784,11 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "404":
           $ref: "#/components/responses/NotFound"
+
   /projects/{projectId}/collaborators:
     parameters:
       - $ref: "#/components/parameters/ProjectId"
+
     get:
       operationId: listProjectCollaborators
       tags: [collaboration]
@@ -537,6 +806,7 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "404":
           $ref: "#/components/responses/NotFound"
+
   /dashboard/summary:
     get:
       operationId: getDashboardSummary
@@ -553,12 +823,14 @@ paths:
                 $ref: "#/components/schemas/DashboardSummaryResponse"
         "401":
           $ref: "#/components/responses/Unauthorized"
+
 components:
   securitySchemes:
     bearerAuth:
       type: http
       scheme: bearer
       bearerFormat: JWT
+
   parameters:
     WorkspaceId:
       name: workspaceId
@@ -567,6 +839,7 @@ components:
       schema:
         type: string
         format: uuid
+
     UserId:
       name: userId
       in: path
@@ -574,6 +847,7 @@ components:
       schema:
         type: string
         format: uuid
+
     ProjectId:
       name: projectId
       in: path
@@ -581,6 +855,7 @@ components:
       schema:
         type: string
         format: uuid
+
     FileId:
       name: fileId
       in: path
@@ -588,6 +863,23 @@ components:
       schema:
         type: string
         format: uuid
+
+    BranchId:
+      name: branchId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+
+    CommitId:
+      name: commitId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+
   responses:
     BadRequest:
       description: Validation error
@@ -595,30 +887,42 @@ components:
         application/json:
           schema:
             $ref: "#/components/schemas/ErrorResponse"
+
     Unauthorized:
       description: Authentication required
       content:
         application/json:
           schema:
             $ref: "#/components/schemas/ErrorResponse"
+
     Forbidden:
       description: Permission denied
       content:
         application/json:
           schema:
             $ref: "#/components/schemas/ErrorResponse"
+
     NotFound:
       description: Resource not found
       content:
         application/json:
           schema:
             $ref: "#/components/schemas/ErrorResponse"
+
     Conflict:
       description: Resource conflict
       content:
         application/json:
           schema:
             $ref: "#/components/schemas/ErrorResponse"
+
+    InternalServerError:
+      description: Internal server error
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+
   schemas:
     HealthStatus:
       type: object
@@ -627,293 +931,897 @@ components:
           type: string
       required:
         - status
+
     User:
       type: object
-      required: [id, name, username, email, emailVerified, createdAt]
+      required:
+        - id
+        - name
+        - username
+        - email
+        - emailVerified
+        - createdAt
       properties:
-        id: { type: string, format: uuid }
-        name: { type: string }
-        username: { type: string }
-        email: { type: string, format: email }
-        avatarUrl: { type: [string, "null"], format: uri }
-        emailVerified: { type: boolean }
-        createdAt: { type: string, format: date-time }
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        username:
+          type: string
+        email:
+          type: string
+          format: email
+        avatarUrl:
+          type:
+            - string
+            - "null"
+          format: uri
+        emailVerified:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+
     AuthResponse:
       type: object
-      required: [success, message, data]
+      required:
+        - success
+        - message
+        - data
       properties:
-        success: { type: boolean }
-        message: { type: string }
+        success:
+          type: boolean
+        message:
+          type: string
         data:
           type: object
-          required: [user, token]
+          required:
+            - user
+            - token
           properties:
-            user: { $ref: "#/components/schemas/User" }
-            token: { type: string }
+            user:
+              $ref: "#/components/schemas/User"
+            token:
+              type: string
+
     UserResponse:
       type: object
-      required: [success, message, data]
+      required:
+        - success
+        - message
+        - data
       properties:
-        success: { type: boolean }
-        message: { type: string }
-        data: { $ref: "#/components/schemas/User" }
+        success:
+          type: boolean
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/User"
+
     RegisterInput:
       type: object
-      required: [name, username, email, password]
+      required:
+        - name
+        - username
+        - email
+        - password
       properties:
-        name: { type: string, minLength: 2, maxLength: 100 }
-        username: { type: string, minLength: 3, maxLength: 30, pattern: "^[a-zA-Z0-9_]+$" }
-        email: { type: string, format: email, maxLength: 255 }
-        password: { type: string, minLength: 8, maxLength: 128 }
+        name:
+          type: string
+          minLength: 2
+          maxLength: 100
+        username:
+          type: string
+          minLength: 3
+          maxLength: 30
+          pattern: "^[a-zA-Z0-9_]+$"
+        email:
+          type: string
+          format: email
+          maxLength: 255
+        password:
+          type: string
+          minLength: 8
+          maxLength: 128
+
     LoginInput:
       type: object
-      required: [email, password]
+      required:
+        - email
+        - password
       properties:
-        email: { type: string, format: email }
-        password: { type: string, minLength: 1, maxLength: 128 }
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 1
+          maxLength: 128
+
     Workspace:
       type: object
-      required: [id, name, description, ownerId, createdAt, updatedAt, memberCount, projectCount]
+      required:
+        - id
+        - name
+        - description
+        - ownerId
+        - createdAt
+        - updatedAt
+        - memberCount
+        - projectCount
       properties:
-        id: { type: string, format: uuid }
-        name: { type: string }
-        description: { type: [string, "null"] }
-        ownerId: { type: string, format: uuid }
-        createdAt: { type: string, format: date-time }
-        updatedAt: { type: string, format: date-time }
-        memberCount: { type: integer }
-        projectCount: { type: integer }
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        description:
+          type:
+            - string
+            - "null"
+        ownerId:
+          type: string
+          format: uuid
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        memberCount:
+          type: integer
+        projectCount:
+          type: integer
+
     WorkspaceInput:
       type: object
-      required: [name]
+      required:
+        - name
       properties:
-        name: { type: string, minLength: 2, maxLength: 100 }
-        description: { type: string, maxLength: 500 }
+        name:
+          type: string
+          minLength: 2
+          maxLength: 100
+        description:
+          type: string
+          maxLength: 500
+
     WorkspaceUpdate:
       type: object
       properties:
-        name: { type: string, minLength: 2, maxLength: 100 }
-        description: { type: [string, "null"], maxLength: 500 }
+        name:
+          type: string
+          minLength: 2
+          maxLength: 100
+        description:
+          type:
+            - string
+            - "null"
+          maxLength: 500
+
     WorkspaceResponse:
       type: object
-      required: [success, message, data]
+      required:
+        - success
+        - message
+        - data
       properties:
-        success: { type: boolean }
-        message: { type: string }
-        data: { $ref: "#/components/schemas/Workspace" }
+        success:
+          type: boolean
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/Workspace"
+
     WorkspaceListResponse:
       type: object
-      required: [success, message, data]
+      required:
+        - success
+        - message
+        - data
       properties:
-        success: { type: boolean }
-        message: { type: string }
+        success:
+          type: boolean
+        message:
+          type: string
         data:
           type: array
-          items: { $ref: "#/components/schemas/Workspace" }
+          items:
+            $ref: "#/components/schemas/Workspace"
+
     Member:
       type: object
-      required: [id, workspaceId, userId, role, joinedAt, user]
+      required:
+        - id
+        - workspaceId
+        - userId
+        - role
+        - joinedAt
+        - user
       properties:
-        id: { type: string, format: uuid }
-        workspaceId: { type: string, format: uuid }
-        userId: { type: string, format: uuid }
-        role: { $ref: "#/components/schemas/WorkspaceRole" }
-        joinedAt: { type: string, format: date-time }
-        user: { $ref: "#/components/schemas/User" }
+        id:
+          type: string
+          format: uuid
+        workspaceId:
+          type: string
+          format: uuid
+        userId:
+          type: string
+          format: uuid
+        role:
+          $ref: "#/components/schemas/WorkspaceRole"
+        joinedAt:
+          type: string
+          format: date-time
+        user:
+          $ref: "#/components/schemas/User"
+
     MemberInput:
       type: object
-      required: [email]
+      required:
+        - email
       properties:
-        email: { type: string, format: email }
+        email:
+          type: string
+          format: email
+
     MemberRoleUpdate:
       type: object
-      required: [role]
+      required:
+        - role
       properties:
         role:
           type: string
-          enum: [ADMIN, MEMBER]
+          enum:
+            - ADMIN
+            - MEMBER
+
     MemberResponse:
       type: object
-      required: [success, message, data]
+      required:
+        - success
+        - message
+        - data
       properties:
-        success: { type: boolean }
-        message: { type: string }
-        data: { $ref: "#/components/schemas/Member" }
+        success:
+          type: boolean
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/Member"
+
     MemberListResponse:
       type: object
-      required: [success, message, data]
+      required:
+        - success
+        - message
+        - data
       properties:
-        success: { type: boolean }
-        message: { type: string }
+        success:
+          type: boolean
+        message:
+          type: string
         data:
           type: array
-          items: { $ref: "#/components/schemas/Member" }
+          items:
+            $ref: "#/components/schemas/Member"
+
     WorkspaceRole:
       type: string
-      enum: [OWNER, ADMIN, MEMBER]
+      enum:
+        - OWNER
+        - ADMIN
+        - MEMBER
+
     Project:
       type: object
-      required: [id, name, description, workspaceId, createdBy, createdAt, updatedAt, workspaceName, creatorName]
+      required:
+        - id
+        - name
+        - description
+        - workspaceId
+        - createdBy
+        - createdAt
+        - updatedAt
+        - workspaceName
+        - creatorName
       properties:
-        id: { type: string, format: uuid }
-        name: { type: string }
-        description: { type: [string, "null"] }
-        workspaceId: { type: string, format: uuid }
-        createdBy: { type: string, format: uuid }
-        createdAt: { type: string, format: date-time }
-        updatedAt: { type: string, format: date-time }
-        workspaceName: { type: string }
-        creatorName: { type: string }
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        description:
+          type:
+            - string
+            - "null"
+        workspaceId:
+          type: string
+          format: uuid
+        createdBy:
+          type: string
+          format: uuid
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        workspaceName:
+          type: string
+        creatorName:
+          type: string
+
     ProjectInput:
       type: object
-      required: [name]
+      required:
+        - name
       properties:
-        name: { type: string, minLength: 2, maxLength: 120 }
-        description: { type: string, maxLength: 1000 }
+        name:
+          type: string
+          minLength: 2
+          maxLength: 120
+        description:
+          type: string
+          maxLength: 1000
+
     ProjectUpdate:
       type: object
       properties:
-        name: { type: string, minLength: 2, maxLength: 120 }
-        description: { type: [string, "null"], maxLength: 1000 }
+        name:
+          type: string
+          minLength: 2
+          maxLength: 120
+        description:
+          type:
+            - string
+            - "null"
+          maxLength: 1000
+
     ProjectResponse:
       type: object
-      required: [success, message, data]
+      required:
+        - success
+        - message
+        - data
       properties:
-        success: { type: boolean }
-        message: { type: string }
-        data: { $ref: "#/components/schemas/Project" }
+        success:
+          type: boolean
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/Project"
+
     ProjectListResponse:
       type: object
-      required: [success, message, data]
+      required:
+        - success
+        - message
+        - data
       properties:
-        success: { type: boolean }
-        message: { type: string }
+        success:
+          type: boolean
+        message:
+          type: string
         data:
           type: array
-          items: { $ref: "#/components/schemas/Project" }
+          items:
+            $ref: "#/components/schemas/Project"
+
     ProjectFileType:
       type: string
-      enum: [file, folder]
+      enum:
+        - file
+        - folder
+
     ProjectFile:
       type: object
-      required: [id, projectId, parentId, name, path, type, content, createdBy, updatedBy, createdAt, updatedAt]
+      required:
+        - id
+        - projectId
+        - parentId
+        - name
+        - path
+        - type
+        - content
+        - createdBy
+        - updatedBy
+        - createdAt
+        - updatedAt
       properties:
-        id: { type: string, format: uuid }
-        projectId: { type: string, format: uuid }
-        parentId: { type: [string, "null"], format: uuid }
-        name: { type: string }
-        path: { type: string }
-        type: { $ref: "#/components/schemas/ProjectFileType" }
-        content: { type: [string, "null"] }
-        createdBy: { type: string, format: uuid }
-        updatedBy: { type: string, format: uuid }
-        createdAt: { type: string, format: date-time }
-        updatedAt: { type: string, format: date-time }
-    ProjectFileInput:
-      type: object
-      required: [name, type]
-      properties:
-        name: { type: string, minLength: 1, maxLength: 160 }
+        id:
+          type: string
+          format: uuid
+        projectId:
+          type: string
+          format: uuid
+        parentId:
+          type:
+            - string
+            - "null"
+          format: uuid
+        name:
+          type: string
+        path:
+          type: string
         type:
           $ref: "#/components/schemas/ProjectFileType"
-        parentId: { type: [string, "null"], format: uuid }
-        content: { type: string, maxLength: 1000000 }
+        content:
+          type:
+            - string
+            - "null"
+        createdBy:
+          type: string
+          format: uuid
+        updatedBy:
+          type: string
+          format: uuid
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    ProjectFileInput:
+      type: object
+      required:
+        - name
+        - type
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 160
+        type:
+          $ref: "#/components/schemas/ProjectFileType"
+        parentId:
+          type:
+            - string
+            - "null"
+          format: uuid
+        content:
+          type: string
+          maxLength: 1000000
+
     ProjectFileUpdate:
       type: object
       properties:
-        name: { type: string, minLength: 1, maxLength: 160 }
-        parentId: { type: [string, "null"], format: uuid }
-        content: { type: string, maxLength: 1000000 }
+        name:
+          type: string
+          minLength: 1
+          maxLength: 160
+        parentId:
+          type:
+            - string
+            - "null"
+          format: uuid
+        content:
+          type: string
+          maxLength: 1000000
+
     ProjectFileResponse:
       type: object
-      required: [success, message, data]
+      required:
+        - success
+        - message
+        - data
       properties:
-        success: { type: boolean }
-        message: { type: string }
-        data: { $ref: "#/components/schemas/ProjectFile" }
+        success:
+          type: boolean
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/ProjectFile"
+
     ProjectFileListResponse:
       type: object
-      required: [success, message, data]
+      required:
+        - success
+        - message
+        - data
       properties:
-        success: { type: boolean }
-        message: { type: string }
+        success:
+          type: boolean
+        message:
+          type: string
         data:
           type: array
-          items: { $ref: "#/components/schemas/ProjectFile" }
+          items:
+            $ref: "#/components/schemas/ProjectFile"
+
     ProjectRole:
       type: string
-      enum: [OWNER, EDITOR, VIEWER]
+      enum:
+        - OWNER
+        - EDITOR
+        - VIEWER
+
     ProjectCollaborator:
       type: object
-      required: [user, role]
+      required:
+        - user
+        - role
       properties:
-        user: { $ref: "#/components/schemas/User" }
-        role: { $ref: "#/components/schemas/ProjectRole" }
+        user:
+          $ref: "#/components/schemas/User"
+        role:
+          $ref: "#/components/schemas/ProjectRole"
+
     ProjectCollaboratorListResponse:
       type: object
-      required: [success, message, data]
+      required:
+        - success
+        - message
+        - data
       properties:
-        success: { type: boolean }
-        message: { type: string }
+        success:
+          type: boolean
+        message:
+          type: string
         data:
           type: array
-          items: { $ref: "#/components/schemas/ProjectCollaborator" }
+          items:
+            $ref: "#/components/schemas/ProjectCollaborator"
+
+    ProjectBranch:
+      type: object
+      required:
+        - id
+        - projectId
+        - name
+        - isDefault
+        - createdBy
+        - createdAt
+        - updatedAt
+      properties:
+        id:
+          type: string
+          format: uuid
+        projectId:
+          type: string
+          format: uuid
+        name:
+          type: string
+        isDefault:
+          type: boolean
+        createdBy:
+          type: string
+          format: uuid
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    ProjectBranchInput:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        sourceBranchId:
+          type:
+            - string
+            - "null"
+          format: uuid
+
+    ProjectBranchUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 120
+
+    ProjectBranchResponse:
+      type: object
+      required:
+        - success
+        - message
+        - data
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/ProjectBranch"
+
+    ProjectBranchListResponse:
+      type: object
+      required:
+        - success
+        - message
+        - data
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProjectBranch"
+
+    ProjectBranchCheckoutData:
+      type: object
+      required:
+        - branch
+        - files
+      properties:
+        branch:
+          $ref: "#/components/schemas/ProjectBranch"
+        files:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProjectFile"
+
+    ProjectBranchCheckoutResponse:
+      type: object
+      required:
+        - success
+        - message
+        - data
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/ProjectBranchCheckoutData"
+
+    ProjectCommit:
+      type: object
+      required:
+        - id
+        - projectId
+        - branchId
+        - message
+        - sequence
+        - createdBy
+        - createdAt
+      properties:
+        id:
+          type: string
+          format: uuid
+        projectId:
+          type: string
+          format: uuid
+        branchId:
+          type: string
+          format: uuid
+        parentCommitId:
+          type:
+            - string
+            - "null"
+          format: uuid
+        message:
+          type: string
+        sequence:
+          type: integer
+        createdBy:
+          type: string
+          format: uuid
+        createdAt:
+          type: string
+          format: date-time
+
+    ProjectCommitInput:
+      type: object
+      required:
+        - branchId
+        - message
+      properties:
+        branchId:
+          type: string
+          format: uuid
+        message:
+          type: string
+          minLength: 1
+          maxLength: 500
+
+    ProjectCommitFile:
+      type: object
+      required:
+        - id
+        - commitId
+        - projectFileId
+        - name
+        - path
+        - type
+        - content
+        - createdAt
+      properties:
+        id:
+          type: string
+          format: uuid
+        commitId:
+          type: string
+          format: uuid
+        projectFileId:
+          type: string
+          format: uuid
+        name:
+          type: string
+        path:
+          type: string
+        type:
+          $ref: "#/components/schemas/ProjectFileType"
+        content:
+          type:
+            - string
+            - "null"
+        createdAt:
+          type: string
+          format: date-time
+
+    ProjectCommitDetail:
+      allOf:
+        - $ref: "#/components/schemas/ProjectCommit"
+        - type: object
+          required:
+            - files
+          properties:
+            files:
+              type: array
+              items:
+                $ref: "#/components/schemas/ProjectCommitFile"
+
+    ProjectCommitResponse:
+      type: object
+      required:
+        - success
+        - message
+        - data
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/ProjectCommitDetail"
+
+    ProjectCommitListResponse:
+      type: object
+      required:
+        - success
+        - message
+        - data
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProjectCommit"
+
     ProjectActivityKind:
       type: string
-      enum: [joined, file_created, file_updated, file_renamed, file_deleted]
+      enum:
+        - joined
+        - file_created
+        - file_updated
+        - file_renamed
+        - file_deleted
+
     ProjectActivity:
       type: object
-      required: [id, projectId, userId, user, kind, message, fileId, createdAt]
+      required:
+        - id
+        - projectId
+        - userId
+        - user
+        - kind
+        - message
+        - fileId
+        - createdAt
       properties:
-        id: { type: string, format: uuid }
-        projectId: { type: string, format: uuid }
-        userId: { type: string, format: uuid }
-        user: { $ref: "#/components/schemas/User" }
-        kind: { $ref: "#/components/schemas/ProjectActivityKind" }
-        message: { type: string }
-        fileId: { type: [string, "null"], format: uuid }
-        createdAt: { type: string, format: date-time }
+        id:
+          type: string
+          format: uuid
+        projectId:
+          type: string
+          format: uuid
+        userId:
+          type: string
+          format: uuid
+        user:
+          $ref: "#/components/schemas/User"
+        kind:
+          $ref: "#/components/schemas/ProjectActivityKind"
+        message:
+          type: string
+        fileId:
+          type:
+            - string
+            - "null"
+          format: uuid
+        createdAt:
+          type: string
+          format: date-time
+
     ProjectActivityListResponse:
       type: object
-      required: [success, message, data]
+      required:
+        - success
+        - message
+        - data
       properties:
-        success: { type: boolean }
-        message: { type: string }
+        success:
+          type: boolean
+        message:
+          type: string
         data:
           type: array
-          items: { $ref: "#/components/schemas/ProjectActivity" }
+          items:
+            $ref: "#/components/schemas/ProjectActivity"
+
     DashboardSummary:
       type: object
-      required: [workspaceCount, projectCount, memberCount, recentWorkspaces, recentProjects]
+      required:
+        - workspaceCount
+        - projectCount
+        - memberCount
+        - recentWorkspaces
+        - recentProjects
       properties:
-        workspaceCount: { type: integer }
-        projectCount: { type: integer }
-        memberCount: { type: integer }
+        workspaceCount:
+          type: integer
+        projectCount:
+          type: integer
+        memberCount:
+          type: integer
         recentWorkspaces:
           type: array
-          items: { $ref: "#/components/schemas/Workspace" }
+          items:
+            $ref: "#/components/schemas/Workspace"
         recentProjects:
           type: array
-          items: { $ref: "#/components/schemas/Project" }
+          items:
+            $ref: "#/components/schemas/Project"
+
     DashboardSummaryResponse:
       type: object
-      required: [success, message, data]
+      required:
+        - success
+        - message
+        - data
       properties:
-        success: { type: boolean }
-        message: { type: string }
-        data: { $ref: "#/components/schemas/DashboardSummary" }
+        success:
+          type: boolean
+        message:
+          type: string
+        data:
+          $ref: "#/components/schemas/DashboardSummary"
+
     ErrorResponse:
       type: object
-      required: [success, message, errors]
+      required:
+        - success
+        - message
+        - errors
       properties:
-        success: { type: boolean }
-        message: { type: string }
+        success:
+          type: boolean
+        message:
+          type: string
         errors:
           type: array
           items:
             type: object
-            required: [field, message]
+            required:
+              - field
+              - message
             properties:
-              field: { type: string }
-              message: { type: string }
-
+              field:
+                type: string
+              message:
+                type: string

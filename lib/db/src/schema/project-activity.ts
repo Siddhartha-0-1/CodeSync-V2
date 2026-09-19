@@ -10,6 +10,7 @@ export const projectActivityKindEnum = pgEnum("project_activity_kind", [
   "file_updated",
   "file_renamed",
   "file_deleted",
+  "branch_checked_out",
 ]);
 
 export const projectActivityTable = pgTable(
