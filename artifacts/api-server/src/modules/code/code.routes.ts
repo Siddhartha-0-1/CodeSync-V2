@@ -48,7 +48,126 @@ import {
 const router: IRouter =
   Router();
 
+/*
+ * ONLINE COMPILER
+ * PRODUCTION EXECUTION
+ */
+const ONLINE_COMPILER_API_URL =
+  "https://api.onlinecompiler.io/api/run-code-sync/";
 
+type OnlineCompilerResult = {
+  stdout?: string;
+  stderr?: string;
+  output?: string;
+  error?: string;
+  exitCode?: number;
+  exit_code?: number;
+  status?: string;
+};
+
+async function executeOnlineCompiler(
+  language: SupportedLanguage,
+  code: string,
+  input: string,
+): Promise<ExecutionResult> {
+  const apiKey =
+    process.env.ONLINE_COMPILER_API_KEY;
+
+  if (!apiKey) {
+    return {
+      stdout: "",
+      stderr:
+        "OnlineCompiler API key is not configured.",
+      exitCode: 1,
+      timedOut: false,
+    };
+  }
+
+  const compilerMap: Record<
+    SupportedLanguage,
+    string
+  > = {
+    python: "python-3.14",
+    c: "gcc-15",
+    cpp: "g++-15",
+    java: "openjdk-25",
+  };
+
+  const compiler =
+    compilerMap[language];
+
+  const response =
+    await fetch(
+      ONLINE_COMPILER_API_URL,
+      {
+        method: "POST",
+
+        headers: {
+          Authorization:
+            apiKey,
+
+          "Content-Type":
+            "application/json",
+        },
+
+        body: JSON.stringify({
+          compiler,
+          code,
+          input,
+        }),
+
+        signal:
+          AbortSignal.timeout(
+            EXECUTION_TIMEOUT,
+          ),
+      },
+    );
+
+  if (!response.ok) {
+    const errorText =
+      await response.text();
+
+    return {
+      stdout: "",
+      stderr:
+        `OnlineCompiler request failed (${response.status}): ${errorText}`,
+      exitCode: 1,
+      timedOut: false,
+    };
+  }
+
+  const result =
+    (await response.json()) as {
+      output?: string;
+      error?: string;
+      status?: string;
+      exit_code?: number;
+    };
+
+  return {
+    stdout:
+      limitOutput(
+        result.output ?? "",
+      ),
+
+    stderr:
+      limitOutput(
+        result.error ?? "",
+      ),
+
+    exitCode:
+      typeof result.exit_code ===
+      "number"
+        ? result.exit_code
+        : result.status ===
+            "success"
+          ? 0
+          : 1,
+
+    timedOut:
+      result.exit_code === 124,
+  };
+}
 /*
  * EXECUTION LIMITS
  */
@@ -781,20 +900,27 @@ router.post(
       ];
 
 
-      const startTime =
-        Date.now();
+ const startTime =
+  Date.now();
 
 
-      const result =
-        await executeDocker(
-          dockerArguments,
-          standardInput,
-        );
+const result =
+  process.env.NODE_ENV ===
+  "production"
+    ? await await executeOnlineCompiler(
+  language,
+  content,
+  standardInput,
+)
+    : await executeDocker(
+        dockerArguments,
+        standardInput,
+      );
 
 
-      const executionTime =
-        Date.now() -
-        startTime;
+const executionTime =
+  Date.now() -
+  startTime;
 
 
       res.json({
