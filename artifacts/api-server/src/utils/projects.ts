@@ -18,12 +18,31 @@ export type ProjectContext = {
   role: ProjectRole;
 };
 
+/**
+ * Convert workspace roles into project permissions.
+ *
+ * OWNER  -> Full project access
+ * ADMIN  -> Editor access
+ * MEMBER -> Editor access
+ * VIEWER -> Read-only access
+ */
 export function projectRoleFromWorkspaceRole(
   role: WorkspaceMember["role"],
 ): ProjectRole {
-  if (role === "OWNER") return "OWNER";
-  if (role === "ADMIN") return "EDITOR";
-  return "VIEWER";
+  const normalizedRole = String(role).toUpperCase();
+
+  if (normalizedRole === "OWNER") {
+    return "OWNER";
+  }
+
+  if (normalizedRole === "VIEWER") {
+    return "VIEWER";
+  }
+
+  /**
+   * ADMIN and MEMBER should be able to work on project files.
+   */
+  return "EDITOR";
 }
 
 export async function getProjectContext(
@@ -38,28 +57,71 @@ export async function getProjectContext(
       membership: workspaceMembersTable,
     })
     .from(projectsTable)
-    .innerJoin(workspacesTable, eq(workspacesTable.id, projectsTable.workspaceId))
-    .innerJoin(usersTable, eq(usersTable.id, projectsTable.createdBy))
+    .innerJoin(
+      workspacesTable,
+      eq(
+        workspacesTable.id,
+        projectsTable.workspaceId,
+      ),
+    )
+    .innerJoin(
+      usersTable,
+      eq(
+        usersTable.id,
+        projectsTable.createdBy,
+      ),
+    )
     .innerJoin(
       workspaceMembersTable,
       and(
-        eq(workspaceMembersTable.workspaceId, projectsTable.workspaceId),
-        eq(workspaceMembersTable.userId, currentUserId),
+        eq(
+          workspaceMembersTable.workspaceId,
+          projectsTable.workspaceId,
+        ),
+        eq(
+          workspaceMembersTable.userId,
+          currentUserId,
+        ),
       ),
     )
-    .where(eq(projectsTable.id, projectId));
+    .where(
+      eq(
+        projectsTable.id,
+        projectId,
+      ),
+    );
 
-  if (!row) return null;
+  if (!row) {
+    return null;
+  }
+
   return {
     ...row,
-    role: projectRoleFromWorkspaceRole(row.membership.role),
+    role: projectRoleFromWorkspaceRole(
+      row.membership.role,
+    ),
   };
 }
 
-export function canEditProject(role: ProjectRole): boolean {
-  return role === "OWNER" || role === "EDITOR";
+/**
+ * Users with OWNER or EDITOR access
+ * can create, update and delete files.
+ */
+export function canEditProject(
+  role: ProjectRole,
+): boolean {
+  return (
+    role === "OWNER" ||
+    role === "EDITOR"
+  );
 }
 
-export function canManageProject(role: ProjectRole): boolean {
+/**
+ * Only the project owner can perform
+ * project management operations.
+ */
+export function canManageProject(
+  role: ProjectRole,
+): boolean {
   return role === "OWNER";
 }

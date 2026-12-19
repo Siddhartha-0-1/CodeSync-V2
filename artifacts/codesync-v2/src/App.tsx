@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { QueryClient, QueryClientProvider, useQueries } from '@tanstack/react-query';
 import { Link, Route, Switch, useLocation, useParams, Router as WouterRouter } from 'wouter';
+import ProjectWorkspacePage from '@/pages/ProjectWorkspacePage';
 import {
   Activity, ArrowRight, Box, ChevronLeft, Code2,
   FolderGit2, GitBranch, Globe2, LayoutDashboard, LogOut, Menu, MoreHorizontal, Plus, Search,
@@ -9,7 +10,7 @@ import {
 import {
   getGetCurrentUserQueryKey, getGetDashboardSummaryQueryKey, getGetProjectQueryKey,
   getGetWorkspaceQueryKey, getListProjectsQueryKey, getListWorkspaceMembersQueryKey,
-  getListProjectsQueryOptions, getListWorkspacesQueryKey, setAuthTokenGetter, useAddWorkspaceMember, useCreateProject,
+  getListProjectsQueryOptions, getListWorkspacesQueryKey,  useAddWorkspaceMember, useCreateProject,
   useCreateWorkspace, useDeleteProject, useDeleteWorkspace, useGetCurrentUser,
   useGetDashboardSummary, useGetProject, useGetWorkspace, useListProjects,
   useListWorkspaceMembers, useListWorkspaces, useLogin, useRegister, useRemoveWorkspaceMember,
@@ -21,7 +22,7 @@ import NotFound from '@/pages/not-found';
 
 const queryClient = new QueryClient();
 const TOKEN_KEY = 'codesync_access_token';
-setAuthTokenGetter(() => localStorage.getItem(TOKEN_KEY));
+
 
 function initials(value: string) {
   return value.split(' ').map((part) => part[0]).join('').slice(0, 2).toUpperCase();
@@ -209,15 +210,43 @@ function ProjectPage() {
   return <div className="animate-in"><Link href={`/workspaces/${project.workspaceId}`} data-testid="link-back-project-workspace" className="mb-6 inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-blue-300"><ChevronLeft size={14} /> {project.workspaceName}</Link><div className="mb-7 flex flex-col justify-between gap-5 lg:flex-row lg:items-end"><div><div className="flex items-center gap-3"><span className="grid h-12 w-12 place-items-center rounded-2xl bg-violet-400/10 text-violet-300"><GitBranch size={22} /></span><div><p className="font-mono text-[10px] uppercase tracking-[.2em] text-violet-300">Project surface</p><h1 data-testid="text-project-name" className="mt-1 text-3xl font-extrabold tracking-tight text-slate-100">{project.name}</h1></div></div><p className="mt-4 max-w-2xl text-sm leading-6 text-slate-500">{project.description || 'A collaborative codebase ready for its first commit.'}</p></div><div className="flex gap-2"><Button variant="ghost" testId="button-edit-project" onClick={() => setEditing(true)}><Settings2 size={15} /> Edit details</Button><Button variant="danger" testId="button-delete-project" onClick={deleteProject}><Trash2 size={15} /> Delete</Button></div></div><div className="mb-5 flex flex-wrap items-center gap-3"><span className="flex items-center gap-2 rounded-full border border-emerald-300/15 bg-emerald-300/[.06] px-3 py-1.5 font-mono text-[10px] text-emerald-200"><span className="h-1.5 w-1.5 rounded-full bg-emerald-300" /> FOUNDATION ONLINE</span><span className="rounded-full border border-white/10 px-3 py-1.5 font-mono text-[10px] text-slate-500">MAIN</span><span className="ml-auto flex items-center gap-2 text-xs text-slate-600"><Avatar user={user} size="sm" /> You have access</span></div><div className="grid gap-6 xl:grid-cols-[1fr_290px]"><div><CodeEditorMock project={project} /><div className="mt-4 flex items-center gap-3 rounded-xl border border-blue-400/10 bg-blue-400/[.05] px-4 py-3 text-xs text-slate-500"><Zap size={15} className="text-blue-300" /><span>This is a polished project foundation. Real-time editing, presence, and live cursors are intentionally reserved for the next phase.</span></div></div><aside className="space-y-4"><div className="glass rounded-2xl p-5"><p className="font-mono text-[10px] uppercase tracking-[.18em] text-slate-600">Project metadata</p><dl className="mt-5 space-y-4 text-sm"><div><dt className="text-xs text-slate-600">Workspace</dt><dd className="mt-1 font-semibold text-slate-200">{project.workspaceName}</dd></div><div><dt className="text-xs text-slate-600">Created by</dt><dd className="mt-1 font-semibold text-slate-200">{project.creatorName}</dd></div><div><dt className="text-xs text-slate-600">Last updated</dt><dd className="mt-1 font-semibold text-slate-200">{formatDate(project.updatedAt)}</dd></div></dl></div><div className="glass rounded-2xl p-5"><p className="font-mono text-[10px] uppercase tracking-[.18em] text-slate-600">Coming next</p><div className="mt-4 space-y-3 text-xs text-slate-500"><p className="flex gap-2"><Terminal size={14} className="shrink-0 text-violet-300" /> Real-time editor sessions</p><p className="flex gap-2"><Users size={14} className="shrink-0 text-violet-300" /> Live collaborator presence</p><p className="flex gap-2"><Globe2 size={14} className="shrink-0 text-violet-300" /> Preview environments</p></div></div></aside></div>{editing && <Dialog title="Edit project details" onClose={() => setEditing(false)}><form onSubmit={submit} className="space-y-5"><Field label="Project name" name="name" defaultValue={project.name} minLength={2} required /><TextareaField label="Description" name="description" defaultValue={project.description || ''} maxLength={1000} /><Button type="submit" disabled={update.isPending} className="w-full">{update.isPending && <Spinner />} Save changes</Button></form></Dialog>}</div>;
 }
 
-function Protected({ children }: { children: ReactNode }) {
-  const { user, loading } = useAuth(); const [, setLocation] = useLocation();
-  useEffect(() => { if (!loading && !user) setLocation('/login'); }, [loading, user, setLocation]);
-  if (loading || !user) return <div className="grid min-h-[100dvh] place-items-center bg-[hsl(var(--background))]"><Spinner className="h-6 w-6 text-blue-300" /></div>;
+function Protected({
+  children,
+  fullScreen = false,
+}: {
+  children: ReactNode;
+  fullScreen?: boolean;
+}) {
+  const { user, loading } = useAuth();
+  const [, setLocation] = useLocation();
+
+  useEffect(() => {
+    if (!loading && !user) {
+      setLocation('/login');
+    }
+  }, [loading, user, setLocation]);
+
+  if (loading || !user) {
+    return (
+      <div className="grid min-h-[100dvh] place-items-center bg-[hsl(var(--background))]">
+        <Spinner className="h-6 w-6 text-blue-300" />
+      </div>
+    );
+  }
+
+  if (fullScreen) {
+    return <>{children}</>;
+  }
+
   return <Shell>{children}</Shell>;
 }
 function Router() {
   const { user, loading } = useAuth();
-  return <ErrorBoundary resetKey={location.pathname}><Switch><Route path="/login">{user ? <RedirectToDashboard /> : <LoginPage />}</Route><Route path="/register">{user ? <RedirectToDashboard /> : <RegisterPage />}</Route><Route path="/dashboard"><Protected><DashboardPage /></Protected></Route><Route path="/workspaces"><Protected><WorkspacesPage /></Protected></Route><Route path="/workspaces/:id"><Protected><WorkspaceDetailPage /></Protected></Route><Route path="/projects"><Protected><ProjectsPage /></Protected></Route><Route path="/project/:id"><Protected><ProjectPage /></Protected></Route><Route path="/"><RedirectToDashboard /></Route><Route component={NotFound} /></Switch></ErrorBoundary>;
+  return <ErrorBoundary resetKey={location.pathname}><Switch><Route path="/login">{user ? <RedirectToDashboard /> : <LoginPage />}</Route><Route path="/register">{user ? <RedirectToDashboard /> : <RegisterPage />}</Route><Route path="/dashboard"><Protected><DashboardPage /></Protected></Route><Route path="/workspaces"><Protected><WorkspacesPage /></Protected></Route><Route path="/workspaces/:id"><Protected><WorkspaceDetailPage /></Protected></Route><Route path="/projects"><Protected><ProjectsPage /></Protected></Route><Route path="/project/:id">
+  <Protected>
+    <ProjectWorkspacePage />
+  </Protected>
+</Route><Route path="/"><RedirectToDashboard /></Route><Route component={NotFound} /></Switch></ErrorBoundary>;
 }
 function RedirectToDashboard() { const [, setLocation] = useLocation(); const { user, loading } = useAuth(); useEffect(() => { if (!loading) setLocation(user ? '/dashboard' : '/login'); }, [loading, user, setLocation]); return <div className="grid min-h-[100dvh] place-items-center"><Spinner className="text-blue-300" /></div>; }
 function App() {

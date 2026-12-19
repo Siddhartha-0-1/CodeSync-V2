@@ -1,6 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
-@import 'tailwindcss';
-@import 'tw-animate-css';
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap");
+
+@import "tailwindcss";
+@import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -29,69 +30,5335 @@
   --radius-sm: calc(var(--radius) - 4px);
 }
 
+/* =========================================================
+   ROOT VARIABLES
+   ========================================================= */
+
 :root {
   --background: 224 32% 7%;
   --foreground: 220 24% 92%;
+
   --card: 225 28% 11%;
   --card-foreground: 220 24% 92%;
+
   --border: 222 23% 20%;
   --input: 222 23% 18%;
   --ring: 215 92% 64%;
+
   --primary: 215 92% 64%;
   --primary-foreground: 224 32% 7%;
+
   --secondary: 227 24% 16%;
   --secondary-foreground: 220 24% 92%;
+
   --muted: 224 22% 14%;
   --muted-foreground: 220 13% 58%;
+
   --accent: 260 78% 71%;
   --accent-foreground: 224 32% 7%;
+
   --destructive: 0 72% 61%;
   --destructive-foreground: 220 24% 96%;
+
   --sidebar: 226 33% 9%;
-  --app-font-sans: 'Manrope', sans-serif;
-  --app-font-mono: 'DM Mono', monospace;
+
+  --app-font-sans: "Manrope", sans-serif;
+  --app-font-mono: "DM Mono", monospace;
+
   --radius: 0.8rem;
 }
 
-* { border-color: hsl(var(--border)); }
-html { background: hsl(var(--background)); }
-body {
-  margin: 0;
-  min-width: 320px;
-  background:
-    radial-gradient(ellipse 70% 40% at 10% -10%, hsl(215 92% 64% / 0.12), transparent 60%),
-    radial-gradient(ellipse 60% 45% at 100% 0%, hsl(260 78% 71% / 0.10), transparent 62%),
-    hsl(var(--background));
-  color: hsl(var(--foreground));
-  font-family: var(--app-font-sans);
-  -webkit-font-smoothing: antialiased;
+/* =========================================================
+   GLOBAL RESET
+   ========================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
-button, a, input, textarea, select { font: inherit; }
-a { color: inherit; text-decoration: none; }
-::selection { background: hsl(var(--primary) / 0.32); }
+
+* {
+  border-color: hsl(var(--border));
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+#root {
+  min-height: 0;
+}
+
+html {
+  background: hsl(var(--background));
+}
+
+body {
+  min-width: 320px;
+
+  background:
+    radial-gradient(
+      ellipse 70% 40% at 10% -10%,
+      hsl(215 92% 64% / 0.12),
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 60% 45% at 100% 0%,
+      hsl(260 78% 71% / 0.1),
+      transparent 62%
+    ),
+    hsl(var(--background));
+
+  color: hsl(var(--foreground));
+
+  font-family: var(--app-font-sans);
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: hsl(var(--primary) / 0.32);
+}
+
+/* =========================================================
+   GLOBAL UTILITIES
+   ========================================================= */
 
 .glass {
-  background: linear-gradient(135deg, hsl(225 28% 15% / .86), hsl(225 28% 10% / .72));
-  border: 1px solid hsl(222 23% 28% / .75);
-  box-shadow: 0 22px 70px hsl(225 40% 2% / .26), inset 0 1px 0 hsl(0 0% 100% / .04);
+  background:
+    linear-gradient(
+      135deg,
+      hsl(225 28% 15% / 0.86),
+      hsl(225 28% 10% / 0.72)
+    );
+
+  border: 1px solid hsl(222 23% 28% / 0.75);
+
+  box-shadow:
+    0 22px 70px hsl(225 40% 2% / 0.26),
+    inset 0 1px 0 hsl(0 0% 100% / 0.04);
+
   backdrop-filter: blur(18px);
 }
+
 .mesh-bg {
-  background-image: linear-gradient(hsl(220 23% 25% / .17) 1px, transparent 1px), linear-gradient(90deg, hsl(220 23% 25% / .17) 1px, transparent 1px);
+  background-image:
+    linear-gradient(
+      hsl(220 23% 25% / 0.17) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      hsl(220 23% 25% / 0.17) 1px,
+      transparent 1px
+    );
+
   background-size: 34px 34px;
 }
+
 .text-gradient {
-  background: linear-gradient(105deg, #dce9ff 0%, #78b6ff 44%, #bc9bff 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+  background:
+    linear-gradient(
+      105deg,
+      #dce9ff 0%,
+      #78b6ff 44%,
+      #bc9bff 100%
+    );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  color: transparent;
 }
-.animate-in { animation: enter .45s ease both; }
-.delay-1 { animation-delay: .08s; } .delay-2 { animation-delay: .16s; } .delay-3 { animation-delay: .24s; }
-@keyframes enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes pulse-line { 0%,100% { opacity: .45; } 50% { opacity: 1; } }
-.pulse-line { animation: pulse-line 2s ease-in-out infinite; }
-.scrollbar-thin::-webkit-scrollbar { width: 5px; height: 5px; }
-.scrollbar-thin::-webkit-scrollbar-thumb { background: hsl(220 15% 29%); border-radius: 8px; }
+
+.animate-in {
+  animation: enter 0.45s ease both;
+}
+
+.delay-1 {
+  animation-delay: 0.08s;
+}
+
+.delay-2 {
+  animation-delay: 0.16s;
+}
+
+.delay-3 {
+  animation-delay: 0.24s;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-line {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+.pulse-line {
+  animation: pulse-line 2s ease-in-out infinite;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: hsl(220 15% 29%);
+  border-radius: 8px;
+}
+
+/* =========================================================
+   CODESYNC WORKSPACE
+   ========================================================= */
+
+.codesync-workspace {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  height: calc(100vh - 72px);
+  height: calc(100dvh - 72px);
+
+  min-height: 0;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse 70% 50% at 50% -20%,
+      rgba(66, 133, 244, 0.08),
+      transparent 65%
+    ),
+    #070b14;
+
+  color: #e8edf7;
+}
+
+/* =========================================================
+   WORKSPACE HEADER
+   ========================================================= */
+
+.workspace-header {
+  position: relative;
+  z-index: 20;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 68px;
+
+  padding: 0 22px;
+
+  border-bottom:
+    1px solid rgba(255, 255, 255, 0.08);
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(15, 20, 34, 0.96),
+      rgba(9, 13, 23, 0.94)
+    );
+
+  backdrop-filter: blur(20px);
+}
+
+.workspace-header-left,
+.workspace-header-right {
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+
+  gap: 12px;
+}
+
+.workspace-header-right {
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   DASHBOARD BUTTONS
+   ========================================================= */
+
+.workspace-dashboard-button,
+.workspace-back-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  gap: 8px;
+
+  border:
+    1px solid rgba(255, 255, 255, 0.08);
+
+  background:
+    rgba(255, 255, 255, 0.025);
+
+  color: #94a3b8;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.workspace-dashboard-button {
+  height: 36px;
+
+  padding: 0 12px;
+
+  border-radius: 10px;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.workspace-back-button {
+  width: 36px;
+  height: 36px;
+
+  border-radius: 10px;
+}
+
+.workspace-dashboard-button:hover,
+.workspace-back-button:hover {
+  color: #cbdcff;
+
+  border-color:
+    rgba(96, 165, 250, 0.4);
+
+  background:
+    rgba(59, 130, 246, 0.08);
+
+  transform: translateY(-1px);
+}
+
+.workspace-dashboard-button:active,
+.workspace-back-button:active {
+  transform: translateY(0);
+}
+
+/* =========================================================
+   PROJECT INFORMATION
+   ========================================================= */
+
+.workspace-project-info {
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+
+  gap: 11px;
+
+  margin-left: 6px;
+}
+
+.workspace-project-icon {
+  display: grid;
+  place-items: center;
+
+  width: 38px;
+  height: 38px;
+
+  flex-shrink: 0;
+
+  border:
+    1px solid rgba(139, 92, 246, 0.2);
+
+  border-radius: 11px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(96, 165, 250, 0.14),
+      rgba(139, 92, 246, 0.16)
+    );
+
+  color: #a5b4fc;
+}
+
+.workspace-project-label {
+  display: block;
+
+  font-family: var(--app-font-mono);
+
+  font-size: 9px;
+  font-weight: 500;
+
+  letter-spacing: 0.16em;
+
+  color: #64748b;
+}
+
+.workspace-project-info h1 {
+  margin: 3px 0 0;
+
+  overflow: hidden;
+
+  font-size: 14px;
+  font-weight: 800;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  color: #e2e8f0;
+}
+
+/* =========================================================
+   TERMINAL TOGGLE
+   ========================================================= */
+
+.workspace-terminal-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 36px;
+
+  flex-shrink: 0;
+
+  gap: 8px;
+
+  padding: 0 12px;
+
+  border:
+    1px solid rgba(96, 165, 250, 0.2);
+
+  border-radius: 9px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(59, 130, 246, 0.09),
+      rgba(139, 92, 246, 0.06)
+    );
+
+  color: #93c5fd;
+
+  cursor: pointer;
+
+  font-family: var(--app-font-mono);
+
+  font-size: 10px;
+  font-weight: 700;
+
+  letter-spacing: 0.08em;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.workspace-terminal-toggle:hover {
+  border-color:
+    rgba(96, 165, 250, 0.48);
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(59, 130, 246, 0.16),
+      rgba(139, 92, 246, 0.12)
+    );
+
+  color: #dbeafe;
+
+  transform: translateY(-1px);
+}
+
+/* =========================================================
+   CONNECTION STATUS
+   ========================================================= */
+
+.workspace-online-status,
+.workspace-collaborators {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+
+  font-family: var(--app-font-mono);
+
+  font-size: 10px;
+
+  letter-spacing: 0.08em;
+
+  color: #64748b;
+}
+
+.workspace-online-status {
+  padding: 7px 10px;
+
+  border:
+    1px solid rgba(52, 211, 153, 0.13);
+
+  border-radius: 999px;
+
+  background:
+    rgba(16, 185, 129, 0.04);
+
+  color: #86efac;
+}
+
+.workspace-online-status-disconnected {
+  border-color:
+    rgba(148, 163, 184, 0.12);
+
+  background:
+    rgba(148, 163, 184, 0.035);
+
+  color: #94a3b8;
+}
+
+.workspace-collaborators {
+  padding: 0 4px;
+
+  color: #94a3b8;
+}
+
+/* =========================================================
+   MAIN WORKSPACE
+   ========================================================= */
+
+.workspace-main {
+  display: grid;
+
+  grid-template-columns:
+    250px minmax(0, 1fr);
+
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  overflow: hidden;
+}
+
+/* =========================================================
+   FILE EXPLORER
+   ========================================================= */
+
+.workspace-explorer {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  overflow: hidden;
+
+  border-right:
+    1px solid rgba(255, 255, 255, 0.07);
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(13, 18, 30, 0.96),
+      rgba(8, 12, 21, 0.98)
+    );
+}
+
+.workspace-panel-title {
+  padding: 18px 18px 12px;
+
+  font-family: var(--app-font-mono);
+
+  font-size: 10px;
+  font-weight: 600;
+
+  letter-spacing: 0.18em;
+
+  color: #94a3b8;
+}
+
+.workspace-explorer .workspace-project-label {
+  padding: 8px 18px;
+
+  font-size: 9px;
+
+  color: #475569;
+}
+
+.workspace-file-tree {
+  flex: 1;
+
+  min-height: 0;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  padding: 4px 8px 12px;
+}
+
+/* =========================================================
+   EXPLORER TREE
+   ========================================================= */
+
+.workspace-tree-item {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+
+  transition:
+    background 0.18s ease;
+}
+
+.workspace-tree-item:hover {
+  background:
+    rgba(96, 165, 250, 0.045);
+}
+
+.workspace-tree-item-active {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(59, 130, 246, 0.14),
+      rgba(59, 130, 246, 0.035)
+    );
+}
+
+.workspace-tree-item-active::before {
+  content: "";
+
+  position: absolute;
+
+  top: 6px;
+  bottom: 6px;
+  left: 0;
+
+  width: 3px;
+
+  border-radius:
+    0 4px 4px 0;
+
+  background: #60a5fa;
+
+  box-shadow:
+    0 0 12px
+    rgba(96, 165, 250, 0.65);
+}
+
+/* =========================================================
+   FILE / FOLDER ROWS
+   ========================================================= */
+
+.workspace-folder-row,
+.workspace-file-row {
+  display: flex;
+  align-items: center;
+
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+
+  gap: 8px;
+
+  padding: 0 10px;
+
+  margin: 0;
+
+  border: 0;
+
+  background: transparent;
+
+  color: inherit;
+
+  cursor: pointer;
+
+  text-align: left;
+
+  font-family: var(--app-font-mono);
+
+  overflow: hidden;
+}
+
+.workspace-folder-row {
+  font-size: 12px;
+  font-weight: 700;
+
+  color: #cbd5e1;
+}
+
+.workspace-file-row {
+  font-size: 11px;
+
+  color: #94a3b8;
+}
+
+.workspace-tree-name {
+  flex: 1;
+
+  min-width: 0;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  color: #aebdce;
+
+  font-size: 12px;
+
+  transition:
+    color 0.16s ease;
+}
+
+.workspace-tree-item:hover
+.workspace-tree-name {
+  color: #d7e2ee;
+}
+
+.workspace-tree-item-active
+.workspace-tree-name {
+  color: #e5efff;
+}
+
+.workspace-tree-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 16px;
+  height: 16px;
+
+  flex: 0 0 16px;
+
+  color: #718096;
+}
+
+.workspace-folder-icon {
+  flex-shrink: 0;
+
+  color: #8ba9c8;
+}
+
+.workspace-file-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 16px;
+  height: 16px;
+
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   FILE ACTIONS
+   ========================================================= */
+
+.workspace-tree-action-pill {
+  position: absolute;
+
+  top: 50%;
+  right: 9px;
+
+  z-index: 50;
+
+  display: flex;
+  align-items: center;
+
+  gap: 3px;
+
+  height: 28px;
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  transform:
+    translateY(-50%)
+    translateX(6px);
+
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
+}
+
+.workspace-tree-item:hover
+.workspace-tree-action-pill {
+  opacity: 1;
+
+  pointer-events: auto;
+
+  transform:
+    translateY(-50%)
+    translateX(0);
+}
+
+.workspace-tree-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 25px;
+  height: 25px;
+
+  padding: 0;
+
+  border: 0;
+  border-radius: 5px;
+
+  background: transparent;
+
+  color: #718096;
+
+  cursor: pointer;
+
+  transition:
+    background 0.16s ease,
+    color 0.16s ease,
+    transform 0.16s ease;
+}
+
+.workspace-tree-action:hover {
+  background:
+    rgba(96, 165, 250, 0.12);
+
+  color: #a9d3ff;
+
+  transform: translateY(-1px);
+}
+
+.workspace-tree-action-delete {
+  color: #8d7180;
+}
+
+.workspace-tree-action-delete:hover {
+  background:
+    rgba(244, 63, 94, 0.12);
+
+  color: #fb7185;
+}
+
+/* =========================================================
+   RENAME MODE
+   ========================================================= */
+
+.workspace-tree-item-renaming {
+  z-index: 60;
+}
+
+.workspace-tree-item-renaming
+.workspace-tree-action-pill {
+  display: none;
+}
+
+.workspace-tree-rename-input {
+  flex: 1;
+
+  min-width: 50px;
+
+  height: 26px;
+
+  padding: 3px 8px;
+
+  border:
+    1px solid rgba(96, 165, 250, 0.7);
+
+  border-radius: 5px;
+
+  outline: none;
+
+  background:
+    rgba(15, 23, 42, 0.98);
+
+  color: #e5edf7;
+
+  font-family: var(--app-font-mono);
+
+  font-size: 11px;
+}
+
+.workspace-tree-rename-actions {
+  position: absolute;
+
+  top: 50%;
+  right: 8px;
+
+  z-index: 70;
+
+  display: flex;
+  align-items: center;
+
+  gap: 2px;
+
+  padding: 2px;
+
+  border:
+    1px solid rgba(71, 85, 105, 0.45);
+
+  border-radius: 7px;
+
+  background:
+    rgba(15, 23, 42, 0.97);
+
+  transform:
+    translateY(-50%);
+}
+
+.workspace-tree-rename-actions
+.workspace-tree-action {
+  width: 22px;
+  height: 22px;
+}
+
+.workspace-tree-rename-save {
+  color: #4ade80;
+}
+
+.workspace-tree-rename-cancel {
+  color: #fb7185;
+}
+
+/* =========================================================
+   EXPLORER FOOTER
+   ========================================================= */
+
+.workspace-explorer-footer {
+  display: flex;
+  align-items: center;
+
+  flex-shrink: 0;
+
+  gap: 7px;
+
+  padding: 13px 17px;
+
+  border-top:
+    1px solid rgba(255, 255, 255, 0.06);
+
+  font-family: var(--app-font-mono);
+
+  font-size: 9px;
+
+  letter-spacing: 0.1em;
+
+  color: #475569;
+}
+
+/* =========================================================
+   EDITOR + TERMINAL CONTAINER
+   ========================================================= */
+
+.workspace-editor-terminal {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  overflow: hidden;
+
+  background: #080c15;
+}
+/* =========================================================
+   MAIN EDITOR AREA
+   ========================================================= */
+
+.workspace-editor-main {
+  position: relative;
+
+  display: flex;
+
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  overflow: hidden;
+}
+/* =========================================================
+   EDITOR
+   ========================================================= */
+
+.workspace-editor {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse 90% 60% at 50% 0%,
+      rgba(30, 58, 138, 0.06),
+      transparent 60%
+    ),
+    #080c15;
+}
+
+/* =========================================================
+   EDITOR TABS
+   ========================================================= */
+
+.workspace-tabs {
+  display: flex;
+
+  width: 100%;
+  min-height: 42px;
+
+  flex-shrink: 0;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  border-bottom:
+    1px solid rgba(255, 255, 255, 0.06);
+
+  background:
+    rgba(8, 12, 21, 0.88);
+}
+
+.workspace-tab {
+  display: flex;
+  align-items: center;
+
+  min-width: 150px;
+  height: 42px;
+
+  flex-shrink: 0;
+
+  border: 0;
+  border-right:
+    1px solid rgba(255, 255, 255, 0.06);
+
+  background:
+    rgba(255, 255, 255, 0.015);
+
+  color: #64748b;
+}
+
+.workspace-tab-active {
+  position: relative;
+
+  background: #0b101b;
+
+  color: #dbeafe;
+}
+
+.workspace-tab-active::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+  right: 0;
+
+  height: 2px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #60a5fa,
+      #818cf8
+    );
+}
+
+.workspace-tab-name {
+  display: flex;
+  align-items: center;
+
+  flex: 1;
+
+  min-width: 0;
+  height: 100%;
+
+  gap: 8px;
+
+  padding: 0 12px;
+
+  border: 0;
+
+  background: transparent;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  font-family: var(--app-font-mono);
+
+  font-size: 11px;
+
+  color: inherit;
+
+  cursor: pointer;
+}
+
+.workspace-tab-dot {
+  width: 6px;
+  height: 6px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #60a5fa;
+
+  box-shadow:
+    0 0 7px
+    rgba(96, 165, 250, 0.65);
+}
+
+.workspace-tab-close {
+  display: grid;
+  place-items: center;
+
+  width: 30px;
+  height: 30px;
+
+  flex-shrink: 0;
+
+  margin-right: 4px;
+
+  border: 0;
+  border-radius: 6px;
+
+  background: transparent;
+
+  color: #475569;
+
+  cursor: pointer;
+}
+
+.workspace-tab-close:hover {
+  background:
+    rgba(255, 255, 255, 0.07);
+
+  color: #e2e8f0;
+}
+
+/* =========================================================
+   EDITOR HEADER
+   ========================================================= */
+
+.workspace-editor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  min-height: 42px;
+
+  flex-shrink: 0;
+
+  padding: 0 18px;
+
+  border-bottom:
+    1px solid rgba(255, 255, 255, 0.045);
+
+  background:
+    rgba(10, 14, 24, 0.72);
+}
+
+.workspace-editor-file {
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+
+  gap: 8px;
+
+  font-family: var(--app-font-mono);
+
+  font-size: 10px;
+
+  color: #64748b;
+}
+
+.workspace-editor-file svg {
+  flex-shrink: 0;
+
+  color: #60a5fa;
+}
+
+.workspace-language {
+  flex-shrink: 0;
+
+  font-family: var(--app-font-mono);
+
+  font-size: 9px;
+
+  letter-spacing: 0.1em;
+
+  color: #475569;
+}
+
+/* =========================================================
+   CODE AREA
+   ========================================================= */
+
+.workspace-code-area {
+  display: flex;
+
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  overflow: hidden;
+}
+
+.workspace-line-numbers {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 54px;
+
+  flex-shrink: 0;
+
+  padding: 18px 12px;
+
+  border-right:
+    1px solid rgba(255, 255, 255, 0.035);
+
+  background:
+    rgba(5, 8, 14, 0.28);
+
+  user-select: none;
+
+  text-align: right;
+
+  font-family: var(--app-font-mono);
+
+  font-size: 12px;
+  line-height: 1.7;
+
+  color: #334155;
+}
+
+.workspace-code-editor {
+  display: block;
+
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  resize: none;
+
+  padding: 18px 22px;
+
+  border: 0;
+  outline: none;
+
+  background: transparent;
+
+  color: #cbd5e1;
+
+  font-family: var(--app-font-mono);
+
+  font-size: 12px;
+  line-height: 1.7;
+
+  tab-size: 2;
+
+  caret-color: #60a5fa;
+
+  overflow: auto;
+}
+
+/* =========================================================
+   EDITOR STATUS
+   ========================================================= */
+
+.workspace-editor-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  min-height: 30px;
+
+  flex-shrink: 0;
+
+  padding: 0 16px;
+
+  border-top:
+    1px solid rgba(255, 255, 255, 0.055);
+
+  background:
+    rgba(10, 14, 23, 0.94);
+
+  font-family: var(--app-font-mono);
+
+  font-size: 9px;
+
+  letter-spacing: 0.07em;
+
+  color: #475569;
+}
+
+.workspace-editor-status > div {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+}
+
+/* =========================================================
+   EMPTY EDITOR
+   ========================================================= */
+
+.workspace-editor-empty {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  min-height: 0;
+
+  color: #475569;
+
+  text-align: center;
+}
+
+.workspace-editor-empty h2 {
+  margin: 5px 0 0;
+
+  font-size: 16px;
+
+  color: #94a3b8;
+}
+
+.workspace-editor-empty p {
+  margin: 0;
+
+  font-size: 12px;
+
+  color: #475569;
+}
+
+/* =========================================================
+   BOTTOM STATUS BAR
+   ========================================================= */
+
+.workspace-bottom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  min-height: 28px;
+
+  flex-shrink: 0;
+
+  padding: 0 16px;
+
+  border-top:
+    1px solid rgba(59, 130, 246, 0.13);
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(30, 58, 138, 0.34),
+      rgba(49, 46, 129, 0.26)
+    );
+
+  font-family: var(--app-font-mono);
+
+  font-size: 9px;
+
+  letter-spacing: 0.08em;
+
+  color: #94a3b8;
+}
+
+.workspace-bottom-bar > div {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+}
+
+/* =========================================================
+   STATUS DOTS
+   ========================================================= */
+
+.workspace-status-dot {
+  width: 6px;
+  height: 6px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #64748b;
+}
+
+.workspace-status-dot-green {
+  background: #34d399;
+
+  box-shadow:
+    0 0 8px
+    rgba(52, 211, 153, 0.7);
+}
+
+/* =========================================================
+   REMOTE CURSORS
+   ========================================================= */
+
+.remote-cursor {
+  position: relative;
+  z-index: 1000;
+
+  display: inline-block;
+
+  width: 2px;
+  height: 24px;
+
+  margin-left: -1px;
+  margin-right: -1px;
+}
+
+.remote-cursor-label {
+  position: relative;
+  z-index: 1000;
+
+  display: inline-block;
+
+  margin-left: 3px;
+
+  padding: 2px 6px;
+
+  border-radius: 4px;
+
+  font-family: var(--app-font-mono);
+
+  font-size: 10px;
+  font-weight: 600;
+
+  line-height: 16px;
+
+  white-space: nowrap;
+
+  pointer-events: none;
+}
+
+.remote-cursor-blue {
+  background: #60a5fa;
+}
+
+.remote-cursor-green {
+  background: #34d399;
+}
+
+.remote-cursor-purple {
+  background: #a78bfa;
+}
+
+.remote-cursor-orange {
+  background: #fb923c;
+}
+
+.remote-cursor-pink {
+  background: #f472b6;
+}
+
+.remote-cursor-yellow {
+  background: #facc15;
+}
+
+.remote-cursor-label.remote-cursor-blue {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.remote-cursor-label.remote-cursor-green {
+  background: #059669;
+  color: #ffffff;
+}
+
+.remote-cursor-label.remote-cursor-purple {
+  background: #7c3aed;
+  color: #ffffff;
+}
+
+.remote-cursor-label.remote-cursor-orange {
+  background: #ea580c;
+  color: #ffffff;
+}
+
+.remote-cursor-label.remote-cursor-pink {
+  background: #db2777;
+  color: #ffffff;
+}
+
+.remote-cursor-label.remote-cursor-yellow {
+  background: #ca8a04;
+  color: #111827;
+}
+
+/* =========================================================
+   TERMINAL
+   ========================================================= */
+
+.workspace-terminal {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  height: 300px;
+
+  min-width: 0;
+  min-height: 180px;
+  max-height: 420px;
+
+  flex-shrink: 0;
+
+  overflow: hidden;
+
+  border-top: 1px solid #263246;
+
+  background: #080c14;
+}
+
+/* =========================================================
+   TERMINAL HEADER
+   ========================================================= */
+
+.workspace-terminal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  height: 42px;
+
+  flex-shrink: 0;
+
+  gap: 12px;
+
+  padding: 0 12px;
+
+  border-bottom: 1px solid #1f2a3a;
+
+  background: #0d131e;
+}
+
+.workspace-terminal-title {
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+
+  gap: 9px;
+
+  color: #a9b8c8;
+
+  font-family: var(--app-font-mono);
+
+  font-size: 11px;
+  font-weight: 700;
+
+  letter-spacing: 0.08em;
+}
+
+.workspace-terminal-file {
+  max-width: 240px;
+
+  margin-left: 4px;
+  padding-left: 10px;
+
+  overflow: hidden;
+
+  border-left: 1px solid #2a3648;
+
+  color: #66778b;
+
+  font-size: 10px;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   TERMINAL ACTIONS
+   ========================================================= */
+
+.workspace-terminal-actions {
+  display: flex;
+  align-items: center;
+
+  flex-shrink: 0;
+
+  gap: 7px;
+}
+
+.workspace-terminal-run {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 30px;
+
+  gap: 7px;
+
+  padding: 0 11px;
+
+  border: 1px solid #315b46;
+  border-radius: 6px;
+
+  background: #10271d;
+
+  color: #7dd3a7;
+
+  cursor: pointer;
+
+  font-family: var(--app-font-mono);
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 0.08em;
+}
+
+.workspace-terminal-run:disabled {
+  opacity: 0.5;
+
+  cursor: not-allowed;
+}
+
+.workspace-terminal-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 30px;
+  height: 30px;
+
+  border: 1px solid transparent;
+  border-radius: 6px;
+
+  background: transparent;
+
+  color: #6e7d90;
+
+  cursor: pointer;
+}
+
+/* =========================================================
+   TERMINAL OUTPUT
+   ========================================================= */
+
+.workspace-terminal-output {
+  display: flex;
+
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  overflow: auto;
+
+  padding: 14px 16px;
+
+  background: #070b12;
+
+  color: #c8d2dd;
+
+  font-family: var(--app-font-mono);
+
+  font-size: 13px;
+
+  line-height: 1.65;
+}
+
+.workspace-terminal-output pre {
+  width: 100%;
+
+  margin: 0;
+
+  white-space: pre-wrap;
+
+  word-break: break-word;
+
+  font-family: inherit;
+}
+
+/* =========================================================
+   TERMINAL INPUT
+   ========================================================= */
+
+.workspace-terminal-input {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+
+  flex-shrink: 0;
+
+  border-top: 1px solid #1e2938;
+
+  background: #0b1019;
+}
+
+.workspace-terminal-input-toggle {
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  height: 34px;
+
+  gap: 8px;
+
+  padding: 0 13px;
+
+  border: 0;
+
+  background: transparent;
+
+  color: #657588;
+
+  cursor: pointer;
+
+  font-family: var(--app-font-mono);
+
+  font-size: 10px;
+  font-weight: 700;
+
+  letter-spacing: 0.08em;
+
+  text-align: left;
+}
+
+.workspace-terminal-input-badge {
+  margin-left: auto;
+
+  padding: 3px 7px;
+
+  border: 1px solid #274533;
+  border-radius: 4px;
+
+  background: #10251a;
+
+  color: #72ba91;
+
+  font-family: var(--app-font-mono);
+
+  font-size: 8px;
+}
+
+.workspace-terminal-input-area {
+  width: 100%;
+  min-width: 0;
+  min-height: 90px;
+
+  resize: vertical;
+
+  padding: 10px 13px;
+
+  border: 0;
+  border-top: 1px solid #1e2938;
+
+  outline: none;
+
+  background: #070b12;
+
+  color: #d0dae4;
+
+  font-family: var(--app-font-mono);
+
+  font-size: 12px;
+
+  line-height: 1.5;
+}
+
+/* =========================================================
+   TERMINAL FOOTER
+   ========================================================= */
+
+.workspace-terminal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  height: 28px;
+
+  flex-shrink: 0;
+
+  padding: 0 13px;
+
+  border-top: 1px solid #1c2635;
+
+  background: #0d131e;
+
+  color: #5d6d80;
+
+  font-family: var(--app-font-mono);
+
+  font-size: 9px;
+  font-weight: 700;
+
+  letter-spacing: 0.08em;
+}
+
+.workspace-terminal-footer > div {
+  display: flex;
+  align-items: center;
+
+  gap: 5px;
+}
+
+.workspace-terminal-status-dot {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+}
+
+.workspace-terminal-status-ready {
+  background: #55b77a;
+}
+
+.workspace-terminal-status-error {
+  background: #d96b6b;
+}
+
+.workspace-terminal-status-running {
+  background: #e6b866;
+
+  animation:
+    codesync-terminal-pulse
+    1s ease-in-out infinite;
+}
+
+@keyframes codesync-terminal-pulse {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* =========================================================
+   VERSION CONTROL PANEL
+   ========================================================= */
+
+.workspace-version-control {
+  position: absolute;
+
+  top: 0;
+  right: 0;
+  bottom: 0;
+
+  z-index: 50;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 360px;
+  min-width: 320px;
+  max-width: 90vw;
+
+  overflow: hidden;
+
+  border-left:
+    1px solid rgba(96, 165, 250, 0.16);
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(15, 23, 42, 0.98),
+      rgba(8, 12, 21, 0.99)
+    );
+
+  box-shadow:
+    -20px 0 50px
+    rgba(0, 0, 0, 0.35);
+}
+
+/* =========================================================
+   VERSION HEADER
+   ========================================================= */
+
+.workspace-version-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  min-height: 54px;
+
+  flex-shrink: 0;
+
+  padding: 0 16px;
+
+  border-bottom:
+    1px solid rgba(255, 255, 255, 0.07);
+
+  background:
+    rgba(15, 23, 42, 0.75);
+}
+
+.workspace-version-title {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  font-family: var(--app-font-mono);
+
+  font-size: 10px;
+  font-weight: 700;
+
+  letter-spacing: 0.12em;
+
+  color: #dbeafe;
+}
+
+.workspace-version-title svg {
+  color: #60a5fa;
+}
+
+.workspace-version-header-actions {
+  display: flex;
+  align-items: center;
+
+  gap: 4px;
+}
+
+.workspace-version-refresh,
+.workspace-version-close {
+  display: grid;
+  place-items: center;
+
+  width: 30px;
+  height: 30px;
+
+  border: 1px solid transparent;
+  border-radius: 7px;
+
+  background: transparent;
+
+  color: #64748b;
+
+  cursor: pointer;
+}
+
+.workspace-version-refresh:hover,
+.workspace-version-close:hover {
+  border-color:
+    rgba(96, 165, 250, 0.2);
+
+  background:
+    rgba(96, 165, 250, 0.08);
+
+  color: #dbeafe;
+}
+
+/* =========================================================
+   VERSION SECTIONS
+   ========================================================= */
+
+.workspace-version-section {
+  flex-shrink: 0;
+
+  padding: 18px 16px;
+
+  border-bottom:
+    1px solid rgba(255, 255, 255, 0.06);
+}
+
+.workspace-version-section-label {
+  margin-bottom: 10px;
+
+  font-family: var(--app-font-mono);
+
+  font-size: 9px;
+  font-weight: 700;
+
+  letter-spacing: 0.14em;
+
+  color: #64748b;
+}
+
+/* =========================================================
+   BRANCH CONTROLS
+   ========================================================= */
+
+.workspace-branch-controls {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+}
+
+.workspace-branch-selector-wrapper {
+  position: relative;
+
+  flex: 1;
+
+  min-width: 0;
+}
+
+.workspace-branch-selector {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  height: 38px;
+
+  padding: 0 11px;
+
+  border:
+    1px solid rgba(255, 255, 255, 0.09);
+
+  border-radius: 7px;
+
+  background:
+    rgba(255, 255, 255, 0.025);
+
+  color: #cbd5e1;
+
+  cursor: pointer;
+}
+
+.workspace-branch-selector-name {
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+
+  gap: 8px;
+}
+
+.workspace-branch-selector-name svg {
+  flex-shrink: 0;
+
+  color: #60a5fa;
+}
+
+.workspace-branch-selector-name span {
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  font-family: var(--app-font-mono);
+
+  font-size: 11px;
+}
+
+.workspace-branch-chevron-open {
+  transform: rotate(180deg);
+}
+
+.workspace-create-branch-button {
+  display: grid;
+  place-items: center;
+
+  width: 38px;
+  height: 38px;
+
+  flex-shrink: 0;
+
+  border:
+    1px solid rgba(96, 165, 250, 0.22);
+
+  border-radius: 7px;
+
+  background:
+    rgba(96, 165, 250, 0.08);
+
+  color: #60a5fa;
+
+  cursor: pointer;
+}
+
+/* =========================================================
+   BRANCH MENU
+   ========================================================= */
+
+.workspace-branch-menu {
+  position: absolute;
+
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+
+  z-index: 100;
+
+  max-height: 240px;
+
+  overflow-y: auto;
+
+  padding: 5px;
+
+  border:
+    1px solid rgba(255, 255, 255, 0.1);
+
+  border-radius: 8px;
+
+  background: #111827;
+
+  box-shadow:
+    0 15px 35px
+    rgba(0, 0, 0, 0.45);
+}
+
+.workspace-branch-menu-item {
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  min-height: 36px;
+
+  gap: 8px;
+
+  padding: 0 9px;
+
+  border: 0;
+  border-radius: 6px;
+
+  background: transparent;
+
+  color: #94a3b8;
+
+  cursor: pointer;
+
+  text-align: left;
+}
+
+.workspace-branch-menu-item:hover {
+  background:
+    rgba(255, 255, 255, 0.06);
+
+  color: #e2e8f0;
+}
+
+.workspace-branch-menu-item-active {
+  background:
+    rgba(96, 165, 250, 0.1);
+
+  color: #dbeafe;
+}
+
+.workspace-branch-default-badge {
+  padding: 3px 5px;
+
+  border-radius: 4px;
+
+  background:
+    rgba(34, 197, 94, 0.1);
+
+  color: #4ade80;
+
+  font-family: var(--app-font-mono);
+
+  font-size: 7px;
+}
+
+/* =========================================================
+   CREATE BRANCH
+   ========================================================= */
+
+.workspace-create-branch-form {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+
+  margin-top: 10px;
+}
+
+.workspace-create-branch-form input {
+  flex: 1;
+
+  min-width: 0;
+  height: 36px;
+
+  padding: 0 10px;
+
+  border:
+    1px solid rgba(255, 255, 255, 0.1);
+
+  border-radius: 6px;
+
+  outline: none;
+
+  background:
+    rgba(255, 255, 255, 0.025);
+
+  color: #dbeafe;
+
+  font-family: var(--app-font-mono);
+
+  font-size: 10px;
+}
+
+.workspace-create-branch-actions {
+  display: flex;
+
+  gap: 5px;
+}
+
+.workspace-branch-confirm,
+.workspace-branch-cancel {
+  display: grid;
+  place-items: center;
+
+  width: 34px;
+  height: 34px;
+
+  border-radius: 6px;
+
+  cursor: pointer;
+}
+
+.workspace-branch-confirm {
+  border:
+    1px solid rgba(34, 197, 94, 0.3);
+
+  background:
+    rgba(34, 197, 94, 0.1);
+
+  color: #4ade80;
+}
+
+.workspace-branch-cancel {
+  border:
+    1px solid rgba(248, 113, 113, 0.25);
+
+  background:
+    rgba(248, 113, 113, 0.07);
+
+  color: #f87171;
+}
+
+/* =========================================================
+   COMMIT MESSAGE
+   ========================================================= */
+
+textarea.workspace-commit-message {
+  display: block;
+
+  width: 100%;
+  min-height: 82px;
+
+  resize: vertical;
+
+  padding: 10px;
+
+  border:
+    1px solid rgba(255, 255, 255, 0.1);
+
+  border-radius: 7px;
+
+  outline: none;
+
+  background:
+    rgba(255, 255, 255, 0.025);
+
+  color: #dbeafe;
+
+  font-family: var(--app-font-mono);
+
+  font-size: 11px;
+
+  line-height: 1.55;
+}
+
+textarea.workspace-commit-message:focus {
+  border-color:
+    rgba(96, 165, 250, 0.65);
+
+  box-shadow:
+    0 0 0 3px
+    rgba(96, 165, 250, 0.08);
+}
+
+.workspace-commit-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-top: 7px;
+
+  font-family: var(--app-font-mono);
+
+  font-size: 8px;
+
+  color: #475569;
+}
+
+.workspace-create-commit-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 38px;
+
+  gap: 8px;
+
+  margin-top: 13px;
+
+  border:
+    1px solid rgba(96, 165, 250, 0.3);
+
+  border-radius: 7px;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(37, 99, 235, 0.18),
+      rgba(79, 70, 229, 0.16)
+    );
+
+  color: #bfdbfe;
+
+  font-family: var(--app-font-mono);
+
+  font-size: 9px;
+  font-weight: 700;
+
+  letter-spacing: 0.08em;
+
+  cursor: pointer;
+}
+
+.workspace-create-commit-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.workspace-create-commit-button:disabled {
+  opacity: 0.4;
+
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   COMMIT HISTORY
+   ========================================================= */
+
+.workspace-version-history {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+
+  min-height: 0;
+
+  padding: 18px 16px;
+}
+
+.workspace-version-history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  flex-shrink: 0;
+
+  margin-bottom: 10px;
+}
+
+.workspace-version-history-header span {
+  display: grid;
+  place-items: center;
+
+  min-width: 22px;
+  height: 20px;
+
+  padding: 0 6px;
+
+  border-radius: 10px;
+
+  background:
+    rgba(96, 165, 250, 0.08);
+
+  color: #60a5fa;
+
+  font-family: var(--app-font-mono);
+
+  font-size: 9px;
+}
+
+.workspace-commit-list {
+  flex: 1;
+
+  min-height: 0;
+
+  overflow-y: auto;
+
+  padding-right: 4px;
+}
+
+.workspace-commit-item {
+  display: flex;
+
+  gap: 10px;
+
+  padding: 9px 0;
+}
+
+.workspace-commit-timeline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 18px;
+
+  flex-shrink: 0;
+}
+
+.workspace-commit-node {
+  display: grid;
+  place-items: center;
+
+  width: 18px;
+  height: 18px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background:
+    rgba(96, 165, 250, 0.12);
+
+  color: #60a5fa;
+}
+
+.workspace-commit-line {
+  width: 1px;
+
+  flex: 1;
+
+  min-height: 18px;
+
+  margin-top: 3px;
+
+  background:
+    rgba(255, 255, 255, 0.1);
+}
+
+.workspace-commit-content {
+  flex: 1;
+
+  min-width: 0;
+}
+
+/*
+ * This supports a non-textarea element
+ * that uses workspace-commit-message
+ * for displaying commit history.
+ */
+
+.workspace-commit-content
+.workspace-commit-message {
+  min-height: auto;
+
+  padding: 0;
+
+  border: 0;
+
+  background: transparent;
+
+  overflow-wrap: break-word;
+
+  color: #cbd5e1;
+
+  font-family: var(--app-font-sans);
+
+  font-size: 11px;
+
+  line-height: 1.45;
+}
+
+.workspace-commit-meta {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 7px;
+
+  margin-top: 5px;
+
+  color: #475569;
+
+  font-family: var(--app-font-mono);
+
+  font-size: 8px;
+}
+
+.workspace-commit-sequence {
+  color: #60a5fa;
+}
+
+.workspace-commit-id {
+  margin-top: 5px;
+
+  color: #334155;
+
+  font-family: var(--app-font-mono);
+
+  font-size: 8px;
+
+  letter-spacing: 0.08em;
+}
+
+/* =========================================================
+   VERSION CONTROL STATES
+   ========================================================= */
+
+.workspace-version-loading,
+.workspace-version-error,
+.workspace-commit-empty,
+.workspace-commit-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  padding: 30px 20px;
+
+  text-align: center;
+
+  color: #64748b;
+}
+
+.workspace-version-loading,
+.workspace-version-error {
+  flex: 1;
+}
+
+.workspace-commit-loading {
+  flex-direction: row;
+
+  justify-content: flex-start;
+
+  padding: 18px 0;
+
+  font-family: var(--app-font-mono);
+
+  font-size: 10px;
+}
+
+.workspace-version-error h3,
+.workspace-commit-empty h3 {
+  margin: 0;
+
+  font-size: 13px;
+
+  color: #cbd5e1;
+}
+
+.workspace-version-error p,
+.workspace-commit-empty p {
+  max-width: 230px;
+
+  margin: 0;
+
+  font-size: 11px;
+
+  line-height: 1.6;
+
+  color: #64748b;
+}
+
+.workspace-version-error button {
+  height: 34px;
+
+  margin-top: 6px;
+
+  padding: 0 13px;
+
+  border:
+    1px solid rgba(96, 165, 250, 0.25);
+
+  border-radius: 6px;
+
+  background:
+    rgba(96, 165, 250, 0.08);
+
+  color: #93c5fd;
+
+  cursor: pointer;
+}
+
+.workspace-version-spinner {
+  animation:
+    workspace-version-spin
+    0.8s linear infinite;
+}
+
+@keyframes workspace-version-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================================
+   SCROLLBARS
+   ========================================================= */
+
+.workspace-file-tree::-webkit-scrollbar,
+.workspace-commit-list::-webkit-scrollbar,
+.workspace-terminal-output::-webkit-scrollbar,
+.workspace-tabs::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.workspace-file-tree::-webkit-scrollbar-thumb,
+.workspace-commit-list::-webkit-scrollbar-thumb,
+.workspace-terminal-output::-webkit-scrollbar-thumb,
+.workspace-tabs::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+
+  background:
+    rgba(100, 116, 139, 0.28);
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .workspace-main {
+    grid-template-columns:
+      220px minmax(0, 1fr);
+  }
+
+  .workspace-header {
+    padding: 0 16px;
+  }
+
+  .workspace-version-control {
+    width: 320px;
+    min-width: 280px;
+  }
+
+  .workspace-terminal {
+    height: 260px;
+  }
+}
+
+@media (max-width: 850px) {
+  .workspace-main {
+    grid-template-columns:
+      210px minmax(0, 1fr);
+  }
+
+  .workspace-header {
+    padding: 0 12px;
+  }
+
+  .workspace-collaborators {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .workspace-terminal-toggle span {
+    display: none;
+  }
+
+  .workspace-terminal-toggle {
+    width: 36px;
+
+    padding: 0;
+  }
+
+  .workspace-project-info {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 650px) {
+  .workspace-main {
+    grid-template-columns:
+      170px minmax(0, 1fr);
+  }
+
+  .workspace-dashboard-button span {
+    display: none;
+  }
+
+  .workspace-dashboard-button {
+    width: 36px;
+
+    padding: 0;
+  }
+
+  .workspace-project-info h1 {
+    max-width: 120px;
+  }
+
+  .workspace-online-status {
+    display: none;
+  }
+
+  .workspace-file-row {
+    font-size: 10px;
+  }
+
+  .workspace-tree-action-pill {
+    opacity: 1;
+
+    pointer-events: auto;
+
+    transform:
+      translateY(-50%);
+  }
+
+  .workspace-terminal {
+    height: 240px;
+  }
+
+  .workspace-terminal-file {
+    display: none;
+  }
+
+  .workspace-terminal-run span {
+    display: none;
+  }
+
+  .workspace-terminal-run {
+    width: 30px;
+
+    padding: 0;
+  }
+
+  .workspace-bottom-bar {
+    padding: 0 10px;
+
+    font-size: 8px;
+  }
+}
+
+@media (max-width: 600px) {
+  .workspace-version-control {
+    width: 100%;
+    min-width: 100%;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 500px) {
+  .workspace-main {
+    grid-template-columns:
+      145px minmax(0, 1fr);
+  }
+
+  .workspace-project-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .workspace-project-info {
+    gap: 7px;
+  }
+
+  .workspace-project-info h1 {
+    max-width: 95px;
+
+    font-size: 12px;
+  }
+
+  .workspace-project-label {
+    font-size: 8px;
+  }
+
+  .workspace-back-button {
+    display: none;
+  }
+
+  .workspace-folder-row {
+    font-size: 11px;
+  }
+
+  .workspace-file-row {
+    font-size: 10px;
+  }
+}
 
 @media (max-width: 767px) {
-  .mobile-pad { padding-left: 1rem; padding-right: 1rem; }
+  .mobile-pad {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  /* =========================================
+   WORKSPACE HEADER ALIGNMENT
+========================================= */
+
+.workspace-header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  min-width: 0;
+
+  gap: 24px;
+
+  flex-wrap: nowrap;
+}
+
+
+.workspace-header-tools {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  min-width: 0;
+
+  flex-wrap: nowrap;
+}
+
+
+.workspace-header-status {
+  display: flex;
+  align-items: center;
+
+  gap: 24px;
+
+  flex-shrink: 0;
+
+  white-space: nowrap;
+}
+}
+
+/* =========================================
+   AI ASSISTANT BUTTON ALIGNMENT
+========================================= */
+
+/* =========================================
+   DESKTOP WORKSPACE HEADER ALIGNMENT FIX
+========================================= */
+
+.workspace-header-actions {
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+
+  margin-left: auto;
+
+  min-width: 0;
+
+  flex: 1;
+
+  justify-content: flex-end;
+
+  flex-wrap: nowrap;
+}
+
+
+/* VERSION CONTROL + AI + TERMINAL */
+
+.workspace-header-tools {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  min-width: 0;
+
+  flex-shrink: 1;
+
+  flex-wrap: nowrap;
+}
+
+
+/* CONNECTED + ONLINE */
+
+.workspace-header-status {
+  display: flex;
+  align-items: center;
+
+  gap: 24px;
+
+  margin-left: 12px;
+
+  flex-shrink: 0;
+
+  white-space: nowrap;
+
+  flex-wrap: nowrap;
+}
+
+
+/* PREVENT BUTTON TEXT WRAPPING */
+
+.workspace-header-tools button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  white-space: nowrap;
+}
+
+
+/* AI ASSISTANT */
+
+.workspace-ai-toggle {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  flex-shrink: 0;
+
+  white-space: nowrap;
+}
+/* =========================================
+   FINAL HEADER SPACING POLISH
+========================================= */
+
+.workspace-header-actions {
+  gap: 16px;
+}
+
+
+/* TOOL BUTTON GROUP */
+
+.workspace-header-tools {
+  gap: 10px;
+}
+
+
+/* STATUS GROUP */
+
+.workspace-header-status {
+  gap: 18px;
+  margin-left: 8px;
+}
+
+
+/* KEEP EVERYTHING PERFECTLY CENTERED */
+
+.workspace-header-tools,
+.workspace-header-status {
+  height: 100%;
+  align-items: center;
+}
+/* =========================================
+   FINAL ONLINE STATUS FIX
+========================================= */
+
+.workspace-online {
+  display: inline-flex !important;
+  flex-direction: row !important;
+
+  align-items: center !important;
+  justify-content: center;
+
+  gap: 8px;
+
+  white-space: nowrap !important;
+  flex-shrink: 0;
+}
+
+
+.workspace-online span {
+  white-space: nowrap !important;
+}
+.workspace-header-status {
+  display: flex !important;
+
+  flex-direction: row !important;
+
+  align-items: center !important;
+
+  gap: 20px;
+
+  white-space: nowrap !important;
+  flex-wrap: nowrap !important;
+}
+/* =========================================
+   WORKSPACE HEADER FINAL ALIGNMENT
+========================================= */
+
+.workspace-header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 32px;
+
+  min-width: 0;
+  flex: 1;
+}
+
+
+/* =========================================
+   HEADER ACTION BUTTONS
+========================================= */
+
+.workspace-header-tools {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 14px;
+
+  flex-wrap: nowrap;
+  white-space: nowrap;
+
+  min-width: 0;
+}
+
+
+/* =========================================
+   AI / VERSION / TERMINAL
+========================================= */
+
+.workspace-header-tools .workspace-terminal-toggle {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+
+/* =========================================
+   CONNECTION + ONLINE STATUS
+========================================= */
+
+.workspace-header-status {
+  display: flex;
+  align-items: center;
+
+  gap: 24px;
+
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+
+.workspace-connected,
+.workspace-online {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 8px;
+
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+
+/* =========================================
+   CONNECTION DOT
+========================================= */
+
+.workspace-connected-dot {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  display: inline-block;
+
+  opacity: 0.5;
+}
+
+
+.workspace-connected-dot-active {
+  opacity: 1;
+}
+
+
+/* =========================================
+   OFFLINE STATE
+========================================= */
+
+.workspace-connected-offline {
+  opacity: 0.6;
+}
+/* =========================================
+   PROFESSIONAL CONNECTION STATUS
+========================================= */
+
+.workspace-connected {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  flex-shrink: 0;
+
+  white-space: nowrap;
+
+  font-size: 14px;
+  letter-spacing: 0.02em;
+
+  transition:
+    opacity 0.2s ease,
+    color 0.2s ease;
+}
+
+
+/* =========================================
+   CONNECTION DOT
+========================================= */
+
+.workspace-connected-dot {
+  width: 8px;
+  height: 8px;
+
+  display: inline-block;
+
+  border-radius: 50%;
+
+  flex-shrink: 0;
+
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+
+/* =========================================
+   CONNECTED
+========================================= */
+
+.workspace-connected-active {
+
+  opacity: 1;
+
+}
+
+
+.workspace-connected-dot-active {
+
+  background: #4ade80;
+
+  box-shadow:
+    0 0 8px
+    rgba(
+      74,
+      222,
+      128,
+      0.8
+    );
+
+  animation:
+    workspace-connected-pulse
+    2s
+    infinite;
+
+}
+
+
+@keyframes workspace-connected-pulse {
+
+  0% {
+
+    box-shadow:
+      0 0 0 0
+      rgba(
+        74,
+        222,
+        128,
+        0.65
+      );
+
+  }
+
+
+  70% {
+
+    box-shadow:
+      0 0 0 6px
+      rgba(
+        74,
+        222,
+        128,
+        0
+      );
+
+  }
+
+
+  100% {
+
+    box-shadow:
+      0 0 0 0
+      rgba(
+        74,
+        222,
+        128,
+        0
+      );
+
+  }
+
+}
+
+
+/* =========================================
+   OFFLINE
+========================================= */
+
+.workspace-connected-offline {
+
+  opacity: 0.65;
+
+}
+
+
+.workspace-connected-dot-offline {
+
+  background:
+    #ef4444;
+
+  box-shadow:
+    0 0 6px
+    rgba(
+      239,
+      68,
+      68,
+      0.5
+    );
+
+}
+/* =========================================
+   ONLINE MEMBERS
+========================================= */
+
+.workspace-online {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  flex-shrink: 0;
+
+  white-space: nowrap;
+
+}
+
+
+/* =========================================
+   AVATAR GROUP
+========================================= */
+
+.workspace-online-avatars {
+
+  display: flex;
+
+  align-items: center;
+
+  padding-left: 4px;
+
+}
+
+
+/* =========================================
+   INDIVIDUAL AVATAR
+========================================= */
+
+.workspace-online-avatar {
+
+  width: 26px;
+  height: 26px;
+
+  margin-left: -7px;
+
+  border-radius: 50%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  overflow: hidden;
+
+  border:
+    2px solid
+    #0d1422;
+
+  background:
+    linear-gradient(
+      135deg,
+      #4f7cff,
+      #8b5cf6
+    );
+
+  color:
+    #ffffff;
+
+  font-size: 10px;
+
+  font-weight: 700;
+
+  cursor: default;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+
+}
+
+
+/* FIRST AVATAR */
+
+.workspace-online-avatar:first-child {
+
+  margin-left: 0;
+
+}
+
+
+/* AVATAR HOVER */
+
+.workspace-online-avatar:hover {
+
+  transform:
+    translateY(-3px)
+    scale(1.08);
+
+  position: relative;
+
+  z-index: 10;
+
+  box-shadow:
+    0 6px 16px
+    rgba(
+      0,
+      0,
+      0,
+      0.4
+    );
+
+}
+
+
+/* =========================================
+   AVATAR IMAGE
+========================================= */
+
+.workspace-online-avatar img {
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+
+}
+
+
+/* =========================================
+   MORE USERS
+========================================= */
+
+.workspace-online-more {
+
+  width: 26px;
+
+  height: 26px;
+
+  margin-left: -7px;
+
+  border-radius: 50%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border:
+    2px solid
+    #0d1422;
+
+  background:
+    #1a2436;
+
+  color:
+    #9fb4d1;
+
+  font-size: 9px;
+
+  font-weight: 700;
+
+}
+/* =========================================
+   ONLINE USERS
+========================================= */
+
+.workspace-online {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  min-width: 0;
+
+  white-space: nowrap;
+
+}
+
+
+/* =========================================
+   AVATAR GROUP
+========================================= */
+
+.workspace-online-avatars {
+
+  display: flex;
+
+  align-items: center;
+
+  padding-left: 4px;
+
+}
+
+
+/* =========================================
+   INDIVIDUAL AVATAR
+========================================= */
+
+.workspace-online-avatar {
+
+  position: relative;
+
+  width: 30px;
+
+  height: 30px;
+
+  margin-left: -7px;
+
+  border-radius: 50%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  overflow: visible;
+
+  border: 2px solid #111827;
+
+  background:
+    linear-gradient(
+      135deg,
+      #6ea8ff,
+      #8170e8
+    );
+
+  color: #eaf2ff;
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  font-family:
+    Inter,
+    system-ui,
+    sans-serif;
+
+  letter-spacing: 0;
+
+  box-shadow:
+    0 3px 12px
+    rgba(0, 0, 0, 0.22);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+
+}
+
+
+.workspace-online-avatar:first-child {
+
+  margin-left: 0;
+
+}
+
+
+.workspace-online-avatar:hover {
+
+  transform:
+    translateY(-2px)
+    scale(1.06);
+
+  z-index: 10;
+
+  box-shadow:
+    0 6px 18px
+    rgba(80, 140, 255, 0.25);
+
+}
+
+
+/* =========================================
+   AVATAR IMAGE
+========================================= */
+
+.workspace-online-avatar img {
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+
+  border-radius: 50%;
+
+}
+
+
+/* =========================================
+   ONLINE STATUS DOT
+========================================= */
+
+.workspace-online-avatar-status {
+
+  position: absolute;
+
+  right: -1px;
+
+  bottom: -1px;
+
+  width: 8px;
+
+  height: 8px;
+
+  border-radius: 50%;
+
+  background: #4ade80;
+
+  border: 2px solid #111827;
+
+  box-shadow:
+    0 0 8px
+    rgba(74, 222, 128, 0.55);
+
+}
+
+
+/* =========================================
+   USERS ICON
+========================================= */
+
+.workspace-online-icon {
+
+  color: #8fa0b8;
+
+  flex-shrink: 0;
+
+  margin-left: 2px;
+
+}
+
+
+/* =========================================
+   ONLINE COUNT
+========================================= */
+
+.workspace-online-count {
+
+  color: #e7edf7;
+
+  font-size: 15px;
+
+  font-weight: 600;
+
+  line-height: 1;
+
+  letter-spacing: 0.01em;
+
+  font-family:
+    Inter,
+    system-ui,
+    sans-serif;
+
+}
+
+
+/* =========================================
+   ONLINE LABEL
+========================================= */
+
+.workspace-online-label {
+
+  color: #aab6c8;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  line-height: 1;
+
+  letter-spacing: 0.12em;
+
+  font-family:
+    "JetBrains Mono",
+    "SFMono-Regular",
+    Consolas,
+    monospace;
+
+}
+
+/* =====================================================
+   COLLABORATION HUB
+===================================================== */
+
+/* ---------------------------------
+   Collaboration status wrapper
+--------------------------------- */
+
+.workspace-collaboration-hub {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+
+/* ---------------------------------
+   Collaboration trigger button
+--------------------------------- */
+
+.workspace-collaboration-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  border: 1px solid rgba(148, 163, 184, 0.14);
+
+  background:
+    rgba(15, 23, 42, 0.55);
+
+  color:
+    rgba(226, 232, 240, 0.9);
+
+  padding:
+    7px 10px;
+
+  border-radius:
+    9px;
+
+  cursor: pointer;
+
+  font-size:
+    11px;
+
+  font-weight:
+    700;
+
+  letter-spacing:
+    0.04em;
+
+  transition:
+    all 0.2s ease;
+
+  white-space:
+    nowrap;
+}
+
+
+.workspace-collaboration-trigger:hover {
+  border-color:
+    rgba(34, 197, 94, 0.45);
+
+  background:
+    rgba(34, 197, 94, 0.08);
+
+  transform:
+    translateY(-1px);
+}
+
+
+/* ---------------------------------
+   Live indicator
+--------------------------------- */
+
+.workspace-collaboration-live-dot {
+  width: 7px;
+  height: 7px;
+
+  border-radius:
+    50%;
+
+  background:
+    #22c55e;
+
+  box-shadow:
+    0 0 0 0
+    rgba(34, 197, 94, 0.65);
+
+  animation:
+    workspace-collaboration-pulse
+    1.8s infinite;
+}
+
+
+.workspace-collaboration-offline-dot {
+  width: 7px;
+  height: 7px;
+
+  border-radius:
+    50%;
+
+  background:
+    #64748b;
+}
+
+
+@keyframes workspace-collaboration-pulse {
+
+  0% {
+    box-shadow:
+      0 0 0 0
+      rgba(34, 197, 94, 0.6);
+  }
+
+  70% {
+    box-shadow:
+      0 0 0 7px
+      rgba(34, 197, 94, 0);
+  }
+
+  100% {
+    box-shadow:
+      0 0 0 0
+      rgba(34, 197, 94, 0);
+  }
+
+}
+
+
+/* ---------------------------------
+   Collaboration Hub Panel
+--------------------------------- */
+
+.workspace-collaboration-panel {
+  position: absolute;
+
+  top:
+    calc(100% + 10px);
+
+  right:
+    0;
+
+  width:
+    330px;
+
+  max-height:
+    480px;
+
+  overflow:
+    hidden;
+
+  z-index:
+    100;
+
+  border:
+    1px solid
+    rgba(148, 163, 184, 0.15);
+
+  border-radius:
+    14px;
+
+  background:
+    rgba(10, 15, 30, 0.96);
+
+  backdrop-filter:
+    blur(18px);
+
+  box-shadow:
+    0 20px 50px
+    rgba(0, 0, 0, 0.4);
+
+  animation:
+    workspace-collaboration-panel-in
+    0.2s ease;
+}
+
+
+@keyframes workspace-collaboration-panel-in {
+
+  from {
+
+    opacity:
+      0;
+
+    transform:
+      translateY(-8px)
+      scale(0.98);
+
+  }
+
+  to {
+
+    opacity:
+      1;
+
+    transform:
+      translateY(0)
+      scale(1);
+
+  }
+
+}
+
+
+/* ---------------------------------
+   Panel Header
+--------------------------------- */
+
+.workspace-collaboration-panel-header {
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    space-between;
+
+  padding:
+    16px;
+
+  border-bottom:
+    1px solid
+    rgba(148, 163, 184, 0.1);
+}
+
+
+.workspace-collaboration-panel-title {
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  gap:
+    9px;
+}
+
+
+.workspace-collaboration-panel-title-icon {
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  width:
+    32px;
+
+  height:
+    32px;
+
+  border-radius:
+    9px;
+
+  color:
+    #86efac;
+
+  background:
+    rgba(34, 197, 94, 0.1);
+
+  border:
+    1px solid
+    rgba(34, 197, 94, 0.16);
+}
+
+
+.workspace-collaboration-panel-title h3 {
+  margin:
+    0;
+
+  font-size:
+    13px;
+
+  font-weight:
+    700;
+
+  color:
+    #f8fafc;
+}
+
+
+.workspace-collaboration-panel-title span {
+  display:
+    block;
+
+  margin-top:
+    2px;
+
+  font-size:
+    10px;
+
+  color:
+    #64748b;
+
+  text-transform:
+    uppercase;
+
+  letter-spacing:
+    0.06em;
+}
+
+
+/* ---------------------------------
+   Collaboration Summary
+--------------------------------- */
+
+.workspace-collaboration-summary {
+  display:
+    grid;
+
+  grid-template-columns:
+    repeat(2, 1fr);
+
+  gap:
+    10px;
+
+  padding:
+    14px 16px;
+
+  border-bottom:
+    1px solid
+    rgba(148, 163, 184, 0.08);
+}
+
+
+.workspace-collaboration-summary-item {
+  padding:
+    10px;
+
+  border-radius:
+    10px;
+
+  background:
+    rgba(30, 41, 59, 0.45);
+
+  border:
+    1px solid
+    rgba(148, 163, 184, 0.08);
+}
+
+
+.workspace-collaboration-summary-label {
+  display:
+    block;
+
+  font-size:
+    9px;
+
+  font-weight:
+    700;
+
+  letter-spacing:
+    0.07em;
+
+  text-transform:
+    uppercase;
+
+  color:
+    #64748b;
+}
+
+
+.workspace-collaboration-summary-value {
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  gap:
+    6px;
+
+  margin-top:
+    6px;
+
+  font-size:
+    15px;
+
+  font-weight:
+    700;
+
+  color:
+    #f8fafc;
+}
+
+
+.workspace-collaboration-summary-value-live {
+  color:
+    #86efac;
+}
+
+
+/* ---------------------------------
+   Collaborator list
+--------------------------------- */
+
+.workspace-collaboration-users {
+  max-height:
+    290px;
+
+  overflow-y:
+    auto;
+
+  padding:
+    8px;
+}
+
+
+.workspace-collaboration-section-label {
+  padding:
+    7px 8px;
+
+  font-size:
+    9px;
+
+  font-weight:
+    700;
+
+  color:
+    #64748b;
+
+  text-transform:
+    uppercase;
+
+  letter-spacing:
+    0.08em;
+}
+
+
+/* ---------------------------------
+   Collaborator row
+--------------------------------- */
+
+.workspace-collaboration-user {
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  gap:
+    10px;
+
+  padding:
+    10px;
+
+  border-radius:
+    10px;
+
+  transition:
+    background 0.18s ease;
+}
+
+
+.workspace-collaboration-user:hover {
+  background:
+    rgba(51, 65, 85, 0.35);
+}
+
+
+/* ---------------------------------
+   Avatar
+--------------------------------- */
+
+.workspace-collaboration-avatar {
+  position:
+    relative;
+
+  width:
+    36px;
+
+  height:
+    36px;
+
+  flex-shrink:
+    0;
+
+  border-radius:
+    50%;
+
+  overflow:
+    hidden;
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  background:
+    linear-gradient(
+      135deg,
+      #334155,
+      #1e293b
+    );
+
+  border:
+    1px solid
+    rgba(148, 163, 184, 0.18);
+
+  color:
+    #e2e8f0;
+
+  font-size:
+    12px;
+
+  font-weight:
+    700;
+}
+
+
+.workspace-collaboration-avatar img {
+  width:
+    100%;
+
+  height:
+    100%;
+
+  object-fit:
+    cover;
+}
+
+
+.workspace-collaboration-avatar-status {
+  position:
+    absolute;
+
+  width:
+    9px;
+
+  height:
+    9px;
+
+  right:
+    0;
+
+  bottom:
+    1px;
+
+  border-radius:
+    50%;
+
+  background:
+    #22c55e;
+
+  border:
+    2px solid
+    #0a0f1e;
+}
+
+
+/* ---------------------------------
+   User information
+--------------------------------- */
+
+.workspace-collaboration-user-info {
+  flex:
+    1;
+
+  min-width:
+    0;
+}
+
+
+.workspace-collaboration-user-name {
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  gap:
+    6px;
+
+  color:
+    #e2e8f0;
+
+  font-size:
+    12px;
+
+  font-weight:
+    600;
+
+  white-space:
+    nowrap;
+
+  overflow:
+    hidden;
+
+  text-overflow:
+    ellipsis;
+}
+
+
+.workspace-collaboration-user-username {
+  margin-top:
+    3px;
+
+  color:
+    #64748b;
+
+  font-size:
+    10px;
+
+  white-space:
+    nowrap;
+
+  overflow:
+    hidden;
+
+  text-overflow:
+    ellipsis;
+}
+
+
+/* ---------------------------------
+   Activity status
+--------------------------------- */
+
+.workspace-collaboration-activity {
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  gap:
+    5px;
+
+  flex-shrink:
+    0;
+
+  padding:
+    5px 7px;
+
+  border-radius:
+    7px;
+
+  font-size:
+    9px;
+
+  font-weight:
+    700;
+
+  letter-spacing:
+    0.04em;
+
+  text-transform:
+    uppercase;
+}
+
+
+.workspace-collaboration-activity-editing {
+  color:
+    #86efac;
+
+  background:
+    rgba(34, 197, 94, 0.09);
+
+  border:
+    1px solid
+    rgba(34, 197, 94, 0.12);
+}
+
+
+.workspace-collaboration-activity-viewing {
+  color:
+    #94a3b8;
+
+  background:
+    rgba(148, 163, 184, 0.07);
+
+  border:
+    1px solid
+    rgba(148, 163, 184, 0.08);
+}
+
+
+.workspace-collaboration-editing-dot {
+  width:
+    5px;
+
+  height:
+    5px;
+
+  border-radius:
+    50%;
+
+  background:
+    #22c55e;
+
+  animation:
+    workspace-editing-blink
+    1s infinite;
+}
+
+
+@keyframes workspace-editing-blink {
+
+  0%,
+  100% {
+
+    opacity:
+      1;
+
+  }
+
+  50% {
+
+    opacity:
+      0.35;
+
+  }
+
+}
+
+
+/* ---------------------------------
+   Empty collaboration state
+--------------------------------- */
+
+.workspace-collaboration-empty {
+  padding:
+    30px 20px;
+
+  text-align:
+    center;
+
+  color:
+    #64748b;
+}
+
+
+.workspace-collaboration-empty-icon {
+  margin-bottom:
+    10px;
+
+  opacity:
+    0.45;
+}
+
+
+.workspace-collaboration-empty h4 {
+  margin:
+    0 0 5px;
+
+  color:
+    #94a3b8;
+
+  font-size:
+    12px;
+}
+
+
+.workspace-collaboration-empty p {
+  margin:
+    0;
+
+  font-size:
+    11px;
+
+  line-height:
+    1.5;
+}
+
+
+/* ---------------------------------
+   Live footer
+--------------------------------- */
+
+.workspace-collaboration-footer {
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  gap:
+    7px;
+
+  padding:
+    11px 16px;
+
+  border-top:
+    1px solid
+    rgba(148, 163, 184, 0.08);
+
+  color:
+    #64748b;
+
+  font-size:
+    10px;
+}
+
+
+.workspace-collaboration-footer-dot {
+  width:
+    6px;
+
+  height:
+    6px;
+
+  border-radius:
+    50%;
+
+  background:
+    #22c55e;
+
+  box-shadow:
+    0 0 8px
+    rgba(34, 197, 94, 0.7);
+}
+
+
+/* ---------------------------------
+   Responsive
+--------------------------------- */
+
+@media (
+  max-width: 700px
+) {
+
+  .workspace-collaboration-trigger span {
+    display:
+      none;
+  }
+
+
+  .workspace-collaboration-trigger {
+    padding:
+      8px;
+  }
+
+
+  .workspace-collaboration-panel {
+    position:
+      fixed;
+
+    top:
+      70px;
+
+    right:
+      12px;
+
+    left:
+      12px;
+
+    width:
+      auto;
+
+    max-height:
+      calc(100vh - 90px);
+  }
+
+}
+/* =========================================================
+   WORKSPACE HEADER — CLEAN COMPACT RESPONSIVE LAYOUT
+   ========================================================= */
+
+/* =========================================================
+   MAIN HEADER
+   ========================================================= */
+
+.workspace-header {
+  display: flex !important;
+  align-items: center !important;
+
+  width: 100%;
+  min-width: 0;
+
+  gap: 12px;
+
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   LEFT SECTION
+   Dashboard + Back + Project
+   ========================================================= */
+
+.workspace-header-left {
+  display: flex !important;
+  align-items: center !important;
+
+  gap: 10px;
+
+  min-width: 0;
+
+  flex: 0 1 auto !important;
+
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   DASHBOARD BUTTON — SMALLER
+   ========================================================= */
+
+.workspace-dashboard-button {
+  display: inline-flex !important;
+
+  align-items: center !important;
+  justify-content: center !important;
+
+  gap: 7px;
+
+  min-height: 44px;
+
+  padding: 8px 14px !important;
+
+  font-size: 14px;
+
+  white-space: nowrap;
+
+  flex-shrink: 0;
+}
+
+
+/* =========================================================
+   BACK BUTTON — SMALLER
+   ========================================================= */
+
+.workspace-back-button {
+  width: 44px !important;
+  height: 44px !important;
+
+  min-width: 44px !important;
+
+  flex-shrink: 0;
+}
+
+
+/* =========================================================
+   PROJECT INFORMATION
+   ========================================================= */
+
+.workspace-project-info {
+  display: flex !important;
+
+  align-items: center !important;
+
+  gap: 8px;
+
+  width: 185px !important;
+
+  min-width: 150px !important;
+  max-width: 185px !important;
+
+  flex: 0 1 185px !important;
+
+  overflow: hidden;
+
+  margin: 0 !important;
+}
+
+
+/* PROJECT ICON */
+
+.workspace-project-icon {
+  width: 42px !important;
+  height: 42px !important;
+
+  min-width: 42px !important;
+
+  flex-shrink: 0;
+}
+
+
+/* PROJECT TEXT */
+
+.workspace-project-info > div:last-child {
+  min-width: 0;
+
+  flex: 1;
+
+  overflow: hidden;
+}
+
+
+/* PROJECT LABEL */
+
+.workspace-project-label {
+  display: block !important;
+
+  font-size: 9px !important;
+
+  white-space: nowrap;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+}
+
+
+/* PROJECT NAME */
+
+.workspace-project-info h1 {
+  display: block !important;
+
+  margin: 0 !important;
+
+  min-width: 0;
+
+  max-width: 100% !important;
+
+  font-size: 17px !important;
+
+  line-height: 20px !important;
+
+  white-space: nowrap;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+}
+
+
+/* =========================================================
+   RIGHT HEADER SECTION
+   ========================================================= */
+
+.workspace-header-actions {
+  display: flex !important;
+
+  align-items: center !important;
+
+  justify-content: flex-end !important;
+
+  gap: 10px !important;
+
+  min-width: 0;
+
+  margin-left: auto !important;
+
+  flex: 1 1 auto !important;
+
+  white-space: nowrap;
+
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   TOOL BUTTON GROUP
+   Version Control
+   AI Assistant
+   Project Chat
+   Terminal
+   ========================================================= */
+
+.workspace-header-tools {
+  display: flex !important;
+
+  align-items: center !important;
+
+  gap: 7px !important;
+
+  min-width: 0;
+
+  flex: 0 1 auto !important;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   ALL TOOL BUTTONS — COMPACT
+   ========================================================= */
+
+.workspace-header-tools button {
+  display: inline-flex !important;
+
+  align-items: center !important;
+  justify-content: center !important;
+
+  min-height: 42px !important;
+
+  padding: 8px 11px !important;
+
+  font-size: 11px !important;
+
+  letter-spacing: 0.05em;
+
+  white-space: nowrap !important;
+
+  flex-shrink: 0;
+}
+
+
+/* ICONS INSIDE TOOL BUTTONS */
+
+.workspace-header-tools button svg {
+  width: 17px;
+  height: 17px;
+
+  flex-shrink: 0;
+}
+
+
+/* =========================================================
+   TERMINAL BUTTON
+   ========================================================= */
+
+.workspace-terminal-toggle {
+  display: inline-flex !important;
+
+  align-items: center !important;
+  justify-content: center !important;
+
+  gap: 6px;
+
+  min-height: 42px !important;
+
+  padding: 8px 11px !important;
+
+  white-space: nowrap;
+
+  flex-shrink: 0;
+}
+
+
+/* =========================================================
+   STATUS SECTION
+   Connected + Collaboration + Online
+   ========================================================= */
+
+.workspace-header-status {
+  display: flex !important;
+
+  align-items: center !important;
+
+  gap: 14px !important;
+
+  min-width: max-content;
+
+  flex: 0 0 auto !important;
+
+  margin-left: 0 !important;
+
+  white-space: nowrap !important;
+
+  flex-wrap: nowrap !important;
+}
+
+
+/* =========================================================
+   CONNECTED
+   ========================================================= */
+
+.workspace-connected {
+  display: inline-flex !important;
+
+  align-items: center !important;
+
+  gap: 7px;
+
+  font-size: 13px !important;
+
+  white-space: nowrap !important;
+
+  flex-shrink: 0;
+}
+
+
+.workspace-connected-dot {
+  width: 7px !important;
+  height: 7px !important;
+
+  flex-shrink: 0;
+}
+
+
+/* =========================================================
+   LIVE COLLABORATION
+   ========================================================= */
+
+.workspace-collaboration-hub {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+
+  flex-shrink: 0;
+}
+
+
+.workspace-collaboration-trigger {
+  display: inline-flex !important;
+
+  align-items: center !important;
+
+  gap: 7px;
+
+  padding: 7px 10px !important;
+
+  font-size: 10px !important;
+
+  white-space: nowrap;
+
+  flex-shrink: 0;
+}
+
+
+/* =========================================================
+   ONLINE USERS
+   ========================================================= */
+
+.workspace-online {
+  display: inline-flex !important;
+
+  align-items: center !important;
+
+  flex-direction: row !important;
+
+  gap: 7px !important;
+
+  white-space: nowrap !important;
+
+  flex-shrink: 0;
+}
+
+
+/* AVATARS — SMALLER */
+
+.workspace-online-avatar {
+  width: 27px !important;
+  height: 27px !important;
+
+  font-size: 10px !important;
+}
+
+
+.workspace-online-more {
+  width: 27px !important;
+  height: 27px !important;
+}
+
+
+/* ONLINE COUNT */
+
+.workspace-online-count {
+  font-size: 13px !important;
+}
+
+
+/* ONLINE LABEL */
+
+.workspace-online-label {
+  font-size: 10px !important;
+
+  letter-spacing: 0.08em;
+}
+
+
+/* =========================================================
+   COLLABORATION PANEL
+   ========================================================= */
+
+.workspace-collaboration-panel {
+  position: absolute;
+
+  top: calc(100% + 10px);
+
+  right: 0;
+
+  left: auto;
+
+  z-index: 1000;
+}
+
+
+/* =========================================================
+   LARGE LAPTOP
+   ========================================================= */
+
+@media (max-width: 1800px) {
+
+  .workspace-header {
+    gap: 10px;
+  }
+
+
+  .workspace-header-left {
+    gap: 8px;
+  }
+
+
+  .workspace-dashboard-button {
+    padding: 8px 12px !important;
+  }
+
+
+  .workspace-project-info {
+    width: 165px !important;
+
+    min-width: 135px !important;
+
+    max-width: 165px !important;
+
+    flex-basis: 165px !important;
+  }
+
+
+  .workspace-header-tools {
+    gap: 6px !important;
+  }
+
+
+  .workspace-header-tools button {
+    padding: 8px 9px !important;
+
+    font-size: 10px !important;
+  }
+
+
+  .workspace-header-status {
+    gap: 10px !important;
+  }
+
+}
+
+
+/* =========================================================
+   MEDIUM DESKTOP
+   ========================================================= */
+
+@media (max-width: 1550px) {
+
+  .workspace-header {
+    gap: 8px;
+  }
+
+
+  .workspace-dashboard-button {
+    padding: 8px 10px !important;
+
+    font-size: 13px;
+  }
+
+
+  .workspace-back-button {
+    width: 40px !important;
+    height: 40px !important;
+
+    min-width: 40px !important;
+  }
+
+
+  .workspace-project-info {
+    width: 145px !important;
+
+    min-width: 120px !important;
+
+    max-width: 145px !important;
+
+    flex-basis: 145px !important;
+  }
+
+
+  .workspace-project-icon {
+    width: 38px !important;
+    height: 38px !important;
+
+    min-width: 38px !important;
+  }
+
+
+  .workspace-project-info h1 {
+    font-size: 15px !important;
+  }
+
+
+  .workspace-header-tools {
+    gap: 5px !important;
+  }
+
+
+  .workspace-header-tools button {
+    min-height: 40px !important;
+
+    padding: 7px 8px !important;
+
+    font-size: 9px !important;
+  }
+
+
+  .workspace-header-status {
+    gap: 8px !important;
+  }
+
+
+  .workspace-connected {
+    font-size: 12px !important;
+  }
+
+
+  .workspace-collaboration-trigger {
+    padding: 7px 8px !important;
+
+    font-size: 9px !important;
+  }
+
+}
+
+
+/* =========================================================
+   SMALL DESKTOP
+   ========================================================= */
+
+@media (max-width: 1350px) {
+
+  .workspace-project-label {
+    display: none !important;
+  }
+
+
+  .workspace-project-info {
+    width: 125px !important;
+
+    min-width: 105px !important;
+
+    max-width: 125px !important;
+
+    flex-basis: 125px !important;
+  }
+
+
+  .workspace-online-label {
+    display: none;
+  }
+
+
+  .workspace-header-status {
+    gap: 7px !important;
+  }
+
+}
+
+
+/* =========================================================
+   COMPACT DESKTOP
+   ========================================================= */
+
+@media (max-width: 1200px) {
+
+  .workspace-project-info {
+    width: 105px !important;
+
+    min-width: 90px !important;
+
+    max-width: 105px !important;
+
+    flex-basis: 105px !important;
+  }
+
+
+  .workspace-dashboard-button {
+    padding: 8px !important;
+  }
+
+
+  .workspace-dashboard-button span {
+    display: none;
+  }
+
+
+  .workspace-connected {
+    font-size: 11px !important;
+  }
+
+
+  .workspace-collaboration-trigger span {
+    display: none;
+  }
+
+
+  .workspace-collaboration-trigger {
+    padding: 8px !important;
+  }
+
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+  .workspace-project-info {
+    display: none !important;
+  }
+
+
+  .workspace-header-tools button {
+    padding: 7px 7px !important;
+  }
+
+
+  .workspace-connected {
+    display: none !important;
+  }
+
+
+  .workspace-header-status {
+    gap: 8px !important;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 767px) {
+
+  .workspace-header {
+    gap: 7px;
+
+    overflow: visible;
+  }
+
+
+  .workspace-header-left {
+    gap: 7px;
+  }
+
+
+  .workspace-header-actions {
+    gap: 7px !important;
+
+    overflow: visible;
+  }
+
+
+  .workspace-header-tools {
+    gap: 5px !important;
+  }
+
+
+  .workspace-header-status {
+    gap: 6px !important;
+  }
+
+
+  .workspace-online {
+    display: none !important;
+  }
+
+
+  .workspace-header-tools button {
+    padding: 7px !important;
+  }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 650px) {
+
+  .workspace-back-button {
+    display: none !important;
+  }
+
+
+  .workspace-header-status {
+    display: none !important;
+  }
+
+}
+
+
+/* =========================================================
+   VERY SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 500px) {
+
+  .workspace-header-tools {
+    gap: 3px !important;
+  }
+
+
+  .workspace-header-tools button {
+    padding: 6px !important;
+
+    font-size: 0 !important;
+  }
+
+
+  .workspace-header-tools button svg {
+    width: 17px;
+    height: 17px;
+  }
+
+}
+/* =========================================================
+   FIX: LIVE COLLABORATION DROPDOWN NOT VISIBLE
+   ========================================================= */
+
+/*
+ * The collaboration panel is an absolute dropdown.
+ * Header containers must allow it to extend outside.
+ */
+
+.workspace-header {
+  overflow: visible !important;
+}
+
+
+.workspace-header-actions {
+  overflow: visible !important;
+}
+
+
+.workspace-header-status {
+  overflow: visible !important;
+}
+
+
+.workspace-collaboration-hub {
+  position: relative !important;
+
+  overflow: visible !important;
+
+  z-index: 5000 !important;
+}
+
+
+/*
+ * Collaboration dropdown panel
+ */
+
+.workspace-collaboration-panel {
+  position: absolute !important;
+
+  top: calc(100% + 10px) !important;
+
+  right: 0 !important;
+  left: auto !important;
+
+  display: block;
+
+  z-index: 99999 !important;
+
+  overflow: hidden;
+}
+
+
+/*
+ * Make sure the trigger stays clickable
+ */
+
+.workspace-collaboration-trigger {
+  position: relative;
+
+  z-index: 5001;
 }
